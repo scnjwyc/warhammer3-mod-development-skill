@@ -1,0 +1,4 @@
+interface:
+  display_name: "无双大蛇4角色移植"
+  short_description: "模型骨架、动作特效、皮肤目录、兵牌立绘与全动作预览审核流程"
+  default_prompt: "使用 $warhammer-wo4-character-port 完成无双大蛇4角色移植，提供全部动作审核和皮肤选择报告。"

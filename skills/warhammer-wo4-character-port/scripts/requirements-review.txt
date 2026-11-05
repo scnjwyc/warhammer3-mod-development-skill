@@ -1,0 +1,3 @@
+# Optional: only scripts/test_review_report.py --browser uses Playwright.
+# Install a browser separately with: python -m playwright install chromium
+playwright>=1.40,<2

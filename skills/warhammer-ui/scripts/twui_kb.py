@@ -29,16 +29,10 @@ def emit(value):
 
 
 def studio_path(value):
-    candidates = [Path(value)] if value else []
-    if os.environ.get("TWUI_STUDIO_ROOT"):
-        candidates.append(Path(os.environ["TWUI_STUDIO_ROOT"]))
-    candidates.append(Path(__file__).resolve().parents[1] / "vendor" / "TWUI_Studio")
-    for parent in (Path.cwd(), *Path.cwd().parents):
-        candidates.append(parent / "tools" / "TWUI_Studio")
-    for path in candidates:
-        if (path / "model.py").is_file() and (path / "diagnostics.py").is_file():
-            return path.resolve()
-    raise ValueError("Specify --studio <TWUI_Studio clone> or TWUI_STUDIO_ROOT")
+    path = Path(value) if value else Path(__file__).resolve().parents[1] / "vendor" / "TWUI_Studio"
+    if (path / "model.py").is_file() and (path / "diagnostics.py").is_file():
+        return path.resolve()
+    raise ValueError("TWUI Studio is missing; restore bundled vendor/TWUI_Studio or specify --studio <trusted checkout>")
 
 
 def load_parser(value):

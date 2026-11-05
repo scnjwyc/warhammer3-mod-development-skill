@@ -118,7 +118,7 @@
 4. 移父时直接 move 完整子树，并核对兄弟重名；不要 detach 后期待自动恢复孩子。
 5. 状态编辑后核对 current/default、每个状态尺寸/文本/图片连接；预览的首状态回退可能掩盖坏引用。
 6. 读取并分类诊断结果；与当前原版/已知基线比较，不对模板特性或原版固有报告盲目自动修复。
-7. XML、项目和 ZIP 各自确认真实落盘内容。源文件修改完成后遵循项目 AGENTS 的映射源 Pack 导入与 Error 诊断流程；本工具本身没有代办该流程。
+7. XML、项目和 ZIP 各自确认真实落盘内容。源文件修改完成后按 [源 Pack 工作流](pack-workflow.md) 导入映射目标并保存；仅对本次修改 DB 的目标 Pack 运行 Error 诊断。仅改 XML/图片/Lua/LOC 时不追加 Pack 回读、重开或诊断；本工具本身没有代办 Pack 流程。
 8. 导出成功之后仍需游戏内验证 Lua/CCO、状态转换、真实字体、输入响应和布局。此研究未运行战锤3，不能用源码测试替代游戏结果。
 
 ## 8. 可重放的七项边界探针
@@ -203,4 +203,4 @@ assert results == expected, results
 print(json.dumps(results, ensure_ascii=False, indent=2))
 ```
 
-升级上游后这些期望可能改变；届时应复核源码并更新本节，不能把旧版本边界当作永恒规则。与本报告直接相关的上游回归入口是 `test_xml_compat.py`、`test_component_editing.py`、`test_state_edit.py`、`test_template_states.py`、`test_hierarchy_edit.py`、`test_diagnostics.py`、`test_diagnostic_levels.py`、`test_tab_history.py`、`test_workspace.py`、`test_xml_format.py`。本文对这些测试的引用用于说明覆盖意图；全量测试执行记录由主研究验收文档维护。
+升级上游后这些期望可能改变；届时应复核源码并更新本节，不能把旧版本边界当作永恒规则。与本报告直接相关的上游回归入口是 `test_xml_compat.py`、`test_component_editing.py`、`test_state_edit.py`、`test_template_states.py`、`test_hierarchy_edit.py`、`test_diagnostics.py`、`test_diagnostic_levels.py`、`test_tab_history.py`、`test_workspace.py`、`test_xml_format.py`，均位于随包 `vendor/TWUI_Studio/`。本文对这些测试的引用用于说明覆盖意图；历史执行结果见随包 [验证记录](validation.md)。

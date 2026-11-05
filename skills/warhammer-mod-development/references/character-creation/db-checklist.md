@@ -46,7 +46,7 @@
 | `campaign_to_agent_subtypes_tables` | subtype+campaign | 如 `wh3_main_combi` |
 | `faction_agent_permitted_subtypes_tables` | agent+faction+subtype | **按设计允许的派系列表登记**；需要全文化招募时枚举该文化全部派系，不把示例许可扩展给设计未授权的派系 |
 | `names_tables` | 数字 id | 名字组、forename/surname、性别 |
-| `unique_agents_tables` + `campaign_group_unique_agents_tables` + `unique_agent_component_junctions_tables` | — | **仅英雄**（全图唯一英雄）；领主不要 |
+| `unique_agents_tables` + `campaign_group_unique_agents_tables` + `unique_agent_component_junctions_tables` | — | 按唯一性与生成机制决定；原版也有领主记录，普通抽奖英雄不因类型自动登记，见 [角色模板选择](../ability-targeting.md#角色模板也按机制选) |
 
 ### 技能树链（必选）
 
@@ -61,7 +61,7 @@
 
 ### 能力链（每个主动/被动/法术能力逐条落地）
 
-`unit_abilities_tables`（`icon_name` 不带 .png、`requires_effect_enabling`）→ `unit_special_abilities_tables`（`unique_id` 在目标 MOD 未占用的新段分配；**自增益必须 `affect_self=true` 且 `only_affect_target=false`**——原版所有 `affect_self=true` 的行 `only_affect_target` 均为 false；地面目标类能力的"目标"是位置，`only_affect_target=true` 会导致自增益 phase 无人可施加；`num_effected_friendly_units` 按目标模板取值，见下节"能力目标模板"；`vortex`/`spawned_unit`/`miscast` 按需）→ `special_ability_phases_tables`（对敌/对己拆正负 phase）→ `special_ability_to_special_ability_phase_junctions_tables`（`target_self/target_friends/target_enemies` 三布尔）→ `special_ability_phase_stat_effects_tables` / `special_ability_phase_attribute_effects_tables` → `special_ability_to_invalid_target_flags_tables` / `..._invalid_usage_flags` / `..._auto_deactivate_flags` → `battle_vortexs_tables`（可选）→ `land_units_to_unit_abilites_junctions_tables`（挂载）→ 效果侧 `effects_tables` + `effect_bonus_value_unit_ability_junctions_tables`（法术标准链：enable / overcast / cooldown / wom_cost / miscast）。法术字段见 [法术 DB 专题](../../warhammer-mod-development/references/topics/战锤3法术相关DB字段说明.md)。
+`unit_abilities_tables`（`icon_name` 不带 .png、`requires_effect_enabling`）→ `unit_special_abilities_tables`（`unique_id` 在目标 MOD 未占用的新段分配；`affect_self`、`only_affect_target`、目标数量和范围按当前同类完整记录确定，见 [语义模板](../ability-targeting.md) 与 [具体模板示例](ability-targets.md)；`vortex`/`spawned_unit`/`miscast` 按需）→ `special_ability_phases_tables`（对敌/对己拆正负 phase）→ `special_ability_to_special_ability_phase_junctions_tables`（`target_self/target_friends/target_enemies` 三布尔）→ `special_ability_phase_stat_effects_tables` / `special_ability_phase_attribute_effects_tables` → `special_ability_to_invalid_target_flags_tables` / `..._invalid_usage_flags` / `..._auto_deactivate_flags` → `battle_vortexs_tables`（可选）→ `land_units_to_unit_abilites_junctions_tables`（挂载）→ 效果侧 `effects_tables` + `effect_bonus_value_unit_ability_junctions_tables`（法术标准链：enable / overcast / cooldown / wom_cost / miscast）。法术字段见 [法术 DB 专题](../topics/战锤3法术相关DB字段说明.md)。
 
 ### 特殊机制的技能 UI 词条（必选）
 

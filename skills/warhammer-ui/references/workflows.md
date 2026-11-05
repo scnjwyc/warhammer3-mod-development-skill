@@ -4,14 +4,16 @@
 
 ## 启动与资源
 
-历史记录已验证Python 3.11.1、Tk 8.6、Pillow 12.3.0可运行。上游依赖约束见requirements.txt；批处理启动器会建立自己的.venv。
+历史记录已验证Python 3.11.1、Tk 8.6、Pillow 12.3.0可运行。上游依赖约束见随包 [requirements.txt](../vendor/TWUI_Studio/requirements.txt)；批处理启动器会建立自己的.venv。
 
 ```powershell
-Set-Location '..\vendor\TWUI_Studio'
+$skillRoot = '<实际安装目录>/warhammer-ui'
+$studioRoot = Join-Path $skillRoot 'vendor/TWUI_Studio'
+Set-Location -LiteralPath $studioRoot
 python app.py
 ```
 
-也可运行 `START_WINDOWS.bat`。工具没有Pack读取器；在Settings中把Original UI Resources指向提取后的最上层 `.../sources/ui`，不是游戏安装文件夹。MOD资源路径可以按文档标签单独设置，同路径优先使用MOD素材。当前ui里已有skins、templates、battle ui、campaign ui等目录。
+也可运行随包 [START_WINDOWS.bat](../vendor/TWUI_Studio/START_WINDOWS.bat)。工具没有Pack读取器；在Settings中把Original UI Resources指向提取后的最上层 `.../sources/ui`，不是游戏安装文件夹。MOD资源路径可以按文档标签单独设置，同路径优先使用MOD素材。资源根内应按游戏路径保留skins、templates、battle ui、campaign ui等层级；本包包含XML与文档快照，完整贴图需由使用者按需提供。
 
 原版提取目录是参考基准。打开目标MOD源XML后编辑；完成另存时写到已确定的MOD源位置。主工具没有MCP/HTTP服务或命令行批处理编辑协议；自动化读取使用本技能CLI，具体XML改动仍用可审查的源文件补丁。
 
@@ -59,7 +61,7 @@ ZIP不会自动包含LOC、Lua、外部XML和完整模板依赖，也不是.pack
 
 1. 源文件：具体变化、前后SHA/diff、GUID/路径/LOC引用和Lua语法。
 2. 工具：成功解析、属性修改是否只动目标、项目再开/ZIP清单、相对原版新增结构诊断。
-3. Pack：映射路径、导入的具体内部路径、保存后Error扫描结果。
+3. Pack：映射路径、导入的具体内部路径和保存结果。本次修改DB的目标Pack另记Error扫描结果；仅改UI/脚本/LOC/图片时不追加Pack回读、重开或诊断。
 4. 用户游戏复测：版本/场景、动作、前后UI状态与日志；目标分辨率和UI缩放、关闭再开与必要的读档。
 
 按已完成层次汇报。没有游戏证据时保留“待游戏复测”；原版样本的诊断不自动等于本次改动错误。

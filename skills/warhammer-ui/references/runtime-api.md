@@ -1,6 +1,6 @@
 # 战锤 3 UI 运行时资料
 
-核验日期：2026-09-27。适用范围：WH3 的 Lua UIComponent、core、CCO 和源 Pack 接入。本文依据本机 CA 原版文档和已提取的原版 Lua；已核对公开 CA 文档镜像，但镜像站点由社区维护，不能当成 CA 官方域名。本文没有运行游戏，示例是已核对签名的参考实现，不能据此宣称游戏内验收通过。
+核验日期：2026-09-27。适用范围：WH3 的 Lua UIComponent、core、CCO 和源 Pack 接入。本文依据随包 CA 原版文档和已提取的原版 Lua；已核对公开 CA 文档镜像，但镜像站点由社区维护，不能当成 CA 官方域名。本文没有运行游戏，示例是已核对签名的参考实现，不能据此宣称游戏内验收通过。
 
 ## 一手资料与版本边界
 
@@ -19,9 +19,9 @@
 |S9|`sources/vanilla/script/events.lua`|原版事件名清单|
 |S10|`sources/documentation/script/campaign/campaignui.html:838-898`|UITrigger 同步入口|
 
-公开定位入口：[UI scripting](https://chadvandy.github.io/tw_modding_resources/WH3/ui_scripting.html)、[UIComponent](https://chadvandy.github.io/tw_modding_resources/WH3/campaign/uicomponent.html)、[Core](https://chadvandy.github.io/tw_modding_resources/WH3/campaign/core.html)、[CCO symbols](https://chadvandy.github.io/tw_modding_resources/WH3/cco/documentation.html)。本文详细 API 说明以本机原文为证据，网页只提供可访问的对照入口。
+公开定位入口：[UI scripting](https://chadvandy.github.io/tw_modding_resources/WH3/ui_scripting.html)、[UIComponent](https://chadvandy.github.io/tw_modding_resources/WH3/campaign/uicomponent.html)、[Core](https://chadvandy.github.io/tw_modding_resources/WH3/campaign/core.html)、[CCO symbols](https://chadvandy.github.io/tw_modding_resources/WH3/cco/documentation.html)。本文详细 API 说明以上表的随包原文为证据，网页用于可选对照，离线阅读无需打开网页。
 
-本机 `uicomponent.html` 修改时间是 2026-09-25；提取时间不等于游戏版本。更新游戏后应重新提取、比较接口和布局。核验快照 SHA-256：
+来源快照的 `uicomponent.html` 修改时间是 2026-09-25；提取时间不等于游戏版本。更新游戏后应重新提取、比较接口和布局。核验快照 SHA-256：
 
 ```text
 S1 d0de5aecae16b3e1490e9f14ba93f3a011d3c71121f974b0facd4e0d6bf28406
@@ -80,7 +80,7 @@ CCO 的 `ContextList` 刷新默认会重新创建列表项，相关属性可改�
 
 ## 事件：不要虚构 ComponentLClick
 
-本机原版 `events.lua:162` 注册的左键释放事件是 `ComponentLClickUp`，没有叫 `ComponentLClick` 的条目。`PanelOpenedCampaign`、`PanelClosedCampaign` 分别在 288、286 行。`ContextCommandLeftClick` 是 XML callback 名称，不是上述 Lua 事件名。[S9；S5:149]
+随包原版 `events.lua:162` 注册的左键释放事件是 `ComponentLClickUp`，没有叫 `ComponentLClick` 的条目。`PanelOpenedCampaign`、`PanelClosedCampaign` 分别在 288、286 行。`ContextCommandLeftClick` 是 XML callback 名称，不是上述 Lua 事件名。[S9；S5:149]
 
 面板打开的 `context.string` 是面板名；原版 `autorun.lua:138-167` 用它区分面板，并以 `UIComponent(context.component)` 取得事件组件。原版 `campaign/scripted_tours/campaign_tours.lua:3954-3958` 以 `context.string == "dlc24_matters_of_state"` 匹配经世济民面板。具体名字必须从原版布局或实机事件得到，不应猜测。
 
@@ -180,7 +180,7 @@ Context Viewer 的 CA 说明提供了更可靠的现场调查路径：在游戏�
 
 原版 `sources/ui/templates/square_medium_button.twui.xml:60-98` 同时关联 Button/CallbackAnimTrigger 回调及 active、hover、pressed、inactive、underlay 等图片。换错图片索引可能只改边框或底层；修改默认态的一项也不等于所有状态都会一致。检查组件图片 GUID 与状态图片引用，再看实际受影响的状态。此模板实际 layout version 为 142。[该 XML:1-8、60-98]
 
-本地路径仅供编辑器读文件；游戏中的引用应是 Pack 内路径，如 `ui/skins/default/...png`、`ui/templates/...`。模板创建路径来自 working data 的相对路径，不能写 `C:/...`。外部模板、图片、本地化要同时检查当前游戏依赖是否已提供，不应把所有原版资源复制进补丁。[S1 CreateComponent / SetImagePath；工作区 AGENTS.md 的 Pack 隔离规则]
+本地路径仅供编辑器读文件；游戏中的引用应是 Pack 内路径，如 `ui/skins/default/...png`、`ui/templates/...`。模板创建路径来自 working data 的相对路径，不能写 `C:/...`。外部模板、图片、本地化要同时检查当前游戏依赖是否已提供，不应把所有原版资源复制进补丁。接口依据为 S1 的 CreateComponent / SetImagePath；导入与隔离规则见随包 [源 Pack 工作流](pack-workflow.md)。
 
 ## UI 事件与多人同步
 

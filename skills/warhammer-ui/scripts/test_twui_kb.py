@@ -65,6 +65,21 @@ class KnowledgeTests(unittest.TestCase):
         self.assertEqual(item["sha256"], hashlib.sha256(self.original).hexdigest())
         self.assertEqual(component["groups"]["callbackwithcontextlist"]["children"][0]["attrs"]["context_function_id"], "a < 2 && b")
 
+    def test_default_parser_ignores_external_environment_and_current_directory(self):
+        external = self.root / 'tools/TWUI_Studio'
+        external.mkdir(parents=True)
+        for name in ('model.py', 'diagnostics.py'):
+            (external / name).write_text('raise RuntimeError("external parser loaded")\n', encoding='utf-8')
+        script = Path(__file__).with_name('twui_kb.py').resolve()
+        result = subprocess.run([sys.executable, str(script), 'inspect', str(self.xml), '--id', 'button'],
+                                cwd=self.root, capture_output=True, encoding='utf-8',
+                                env={**os.environ, 'TWUI_STUDIO_ROOT': str(external),
+                                     'PYTHONUTF8': '1', 'PYTHONDONTWRITEBYTECODE': '1'})
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        data = json.loads(result.stdout)
+        self.assertEqual(data['matches'], 1)
+        self.assertEqual(data['studio_commit'], '7e3e1be568fac3f5e9362d0494665fc549dc22eb')
+
     def test_check_detects_new_error_and_baseline_does_not_hide_change(self):
         self.command("check", self.xml)
         changed = self.root / "changed.twui.xml"

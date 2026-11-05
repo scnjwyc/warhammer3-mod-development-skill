@@ -5,7 +5,7 @@
 - 数据来源：原版本地化（单位/物品/技能/地名/派系/种族等 onscreen name）+ 历次翻译人工校证条目。
 - 原版中文译名中的括号（如 `僵尸海盗射手（手炮）`）是区分变体的官方译法，须完整保留，不要截断。
 - 查询时用模糊匹配（忽略大小写/复数）；命中即复用，禁止自行另译。
-- 查到术语库未收录的新术语，按 `warhammer-mod-translation` 技能流程查证后，追加到本表末尾。
+- 查到术语库未收录的新术语，按 [本地化流程](index.md) 查证后，追加到目标项目术语库；本表是随包参考快照。
 
 | 英文 | 中文译名 |
 |------|---------|
@@ -10723,7 +10723,9 @@ Morgiana MOD 自创名（无原版库依据，本次定译，后续保持一致�
 |------|---------|------|
 | Transformation of Kadon | 卡堂变形术 | character_skills_localised_name_wh2_dlc15_skill_magic_beasts_transformation_of_kadon |
 
-Klissan_ASMR 自创 UI 词（无原版库依据，本次定译）：疲劳状态 精力充沛/活跃/气喘吁吁/疲劳/十分疲劳/精疲力竭；体型 极小型/小型/中型/大型/特大型；Volley dmg=齐射杀伤；[[col:yellow]] 枚举值 very_low/low/medium/high/very_high=极低/低/中/高/极高，*_magic=·魔法。该 MOD 文本特征：`{{tr:KEY}}` 运行时引用 `ui_text_replacements_localised_text_KEY`，翻译该字典即可让全数据面板变中文；更新时只需重新走 .scratch 管线思路（详见记忆 klissan-asmr-translation）。
+Klissan_ASMR 自创 UI 词（无原版库依据，本次定译）：疲劳状态 精力充沛/活跃/气喘吁吁/疲劳/十分疲劳/精疲力竭；体型 极小型/小型/中型/大型/特大型；Volley dmg=齐射杀伤；[[col:yellow]] 枚举值 very_low/low/medium/high/very_high=极低/低/中/高/极高，*_magic=·魔法。该 MOD 文本特征：`{{tr:KEY}}` 运行时引用 `ui_text_replacements_localised_text_KEY`；应翻译被引用的字典条目，并保留模板中的 `{{tr:KEY}}`。
+
+更新此类字典时，从当前 MOD 源中的 `{{tr:KEY}}` 提取完整 `KEY` 集合，对照本地化导出中的 `ui_text_replacements_localised_text_<KEY>`。按英文原文和上面的定译补齐或更新中文 `text`，保持原 key、tooltip、占位符和格式标签；逐项列出缺失键，不能仅靠已有中文搜索判断覆盖完成。按 [LOC 格式](loc-format.md) 检查转义与记录数，再按 [本地化写入流程](index.md#写入与检查) 导入映射 Pack 并保存。已有模板无需为了翻译而改成硬编码中文；实际显示由用户复测。
 
 ## Morgiana le Fay 润色补证（2026-09-29）
 

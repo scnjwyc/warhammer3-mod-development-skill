@@ -53,10 +53,10 @@ python "<skill 根目录>/scripts/wh3_mcp_evidence.py" --game-dir "<实际游戏
 - **通信缺少关联与原子提交。** 命令/结果共用固定文件，客户端清理旧文件，同步忙等待阻塞 Node；多客户端、延迟回复或重试可能覆盖/误认。单客户端串行只能缩小风险，不能证明响应归属。未来适配需要两端校验请求/会话编号、原子写入及取消语义。
 - **不是被动观察器。** 游戏脚本包装共享的 `script_error`，写额外日志和 marker；遗留自动战斗 marker 可恢复操作。`pcall` 不回滚引擎状态，错误捕获也不覆盖所有局部引用或原生崩溃。
 
-以上源码证据可在 [JSON 与搜索实现](https://github.com/PassingByPixels/wh3-mcp/blob/91c70e38541be5de0bb25dc9d5a4c1845b0baad2/pack/script/_lib/mod/wh3_mcp.lua#L139)、[客户端通信](https://github.com/PassingByPixels/wh3-mcp/blob/91c70e38541be5de0bb25dc9d5a4c1845b0baad2/server/index.js#L171)、[日志汇总](https://github.com/PassingByPixels/wh3-mcp/blob/91c70e38541be5de0bb25dc9d5a4c1845b0baad2/server/index.js#L2214) 核对。
+以上行为摘要已内置在本页，文件证据脚本和测试无需上游服务源码即可运行。以下 URL 仅为固定版本的可选源码归属，不是执行本技能时必须读取的 ref：[JSON 与搜索实现](https://github.com/PassingByPixels/wh3-mcp/blob/91c70e38541be5de0bb25dc9d5a4c1845b0baad2/pack/script/_lib/mod/wh3_mcp.lua#L139)、[客户端通信](https://github.com/PassingByPixels/wh3-mcp/blob/91c70e38541be5de0bb25dc9d5a4c1845b0baad2/server/index.js#L171)、[日志汇总](https://github.com/PassingByPixels/wh3-mcp/blob/91c70e38541be5de0bb25dc9d5a4c1845b0baad2/server/index.js#L2214)。本包不捆绑或自动启动该服务；读者选择安装时自行核对实际版本。
 
 ## 以后扩展 MCP 接入时
 
 Skill 中的入口不等于已经安装或注册作者服务。当前规则下使用上述文件证据流程；若用户以后明确允许 Agent 查询或操控游戏，按当时项目规则确定范围，再接入经过审查的版本。
 
-观测适配要同时限定客户端入口和游戏端命令、关闭自动运行状态机，并把任意 Lua/CCO 执行换成固定探针。作者 Node 服务启动会写入资料 TSV，不能把注册启动视为纯读取。完整游戏操作与场景搭建按用户授权范围处理；第三方 Workshop Pack 作为只读参考，自有实现先建立本地源目录和 Pack 映射，遵循源文件 → 映射 Pack → 回读及 Error 检查的现有流程。分发作者代码时保留上游 MIT 许可。
+观测适配要同时限定客户端入口和游戏端命令、关闭自动运行状态机，并把任意 Lua/CCO 执行换成固定探针。作者 Node 服务启动会写入资料 TSV，不能把注册启动视为纯读取。完整游戏操作与场景搭建按用户授权范围处理；第三方 Workshop Pack 作为只读参考，自有实现先建立本地源目录和 Pack 映射，按 [源 Pack 工作流](pack-workflow.md) 保存；只有本次改 DB 的目标 Pack 才诊断。分发作者代码时保留上游 MIT 许可。

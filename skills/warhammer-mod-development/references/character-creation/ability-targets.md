@@ -2,15 +2,15 @@
 
 ### 能力目标模板（常见踩坑，先对照设计稿确认技能作用对象，再套模板）
 
-设计稿写"只对自己生效""以自身为中心强化友军"等字样时，**是否弹选择目标光标由 `unit_special_abilities` 的 `target_friends/target_enemies/target_ground/target_self` 决定**，与 `unit_abilities.type`、phase junction 无关。junction 的三布尔只控制 phase 施加给谁，不影响是否选目标。两种免选目标模板均取自原版，逐字段照抄：
+设计稿写"只对自己生效""以自身为中心强化友军"等字样时，先区分 `unit_special_abilities.target_friends/target_enemies/target_ground/target_self` 的目标选择与 phase junction 的施加对象。以下是历史原版中的两种免选目标模板；仅在机制匹配时采用，并核对当前完整行和 phase 链，不能逐字段推广到所有自增益。通用判定见 [按语义选择模板](../ability-targeting.md)。
 
 **模板 A：瞬发自身增益**（原版基准：致命突袭 `wh_main_character_abilities_deadly_onslaught`、信仰壁垒 `wh_main_hero_abilities_faiths_bastion`）
 
 | 字段 | 值 | 说明 |
 |---|---|---|
 | `affect_self` | `true` | "作用于自身"靠它表达 |
-| `target_self` / `target_friends` / `target_enemies` / `target_ground` | 全 `false` | **注意：`target_self=true` 反而会弹出选取目标的光标**，这是最常见的错误 |
-| `num_effected_friendly_units` / `num_effected_enemy_units` | `0` / `0` | 非 0 会让技能 UI 多出"受影响部队"行；纯自身增益必须为 0（早期文档"自增益必须 >=1"的说法有误，已更正） |
+| `target_self` / `target_friends` / `target_enemies` / `target_ground` | 全 `false` | 本模板点击即生效；其它能力的选择方式另核对原版基准 |
+| `num_effected_friendly_units` / `num_effected_enemy_units` | `0` / `0` | 本模板取值；不对全部自增益强制归零或钳制到 >=1 |
 | `effect_range` / `target_intercept_range` | `0.0000` | |
 | `targetting_aoe` | `wh_abilities_generic_buff_no_ring` | 自身技能不画范围圈 |
 | `unit_abilities.type` | `wh_type_augment` | |

@@ -27,7 +27,7 @@ description: 开发和排查全面战争：战锤3的TWUI界面：XML布局、�
 2. 查同类原版先例。已有 `.codegraph` 时先用它定位代码；XML/JSON/HTML未被索引时用资料库或 `rg`。索引是本地提取快照，改动前重读它指向的当前源文件，核对版本或 SHA。不能把候选属性列表当完整格式规范。
 3. 修改源文件：普通属性用局部补丁，保留未知节点、回调、引号/换行和编码；复制组件须维护 hierarchy、components 与内部 GUID 引用；模板沿原版 template 引用和局部覆盖修改。最小修改不触发全文件格式化。
 4. 做与改动对应的静态检查，保留前后差异。`scripts/twui_kb.py check` 只给出 Studio 的结构诊断；原版模板也可能触发它的 Error，先与基准及真实模板引用对照，不为清零而删合法内容。Lua 修改运行 `luac -p`，涉及事件/延迟、面板生命周期或 CCO 提交时按离线回归指南选择相关行为场景；LOC/DB 核对格式与键，图片核对路径和实际尺寸。
-5. 需要交付 MOD 时按映射导入本次改动、保存并扫描源 Pack 的 Error；普通 XML/PNG/Lua 用 `add_packed_files`，DB/LOC TSV 用 `import_tsv`。Pack扫描与Studio结构检查是不同层次。
+5. 需要交付 MOD 时按映射导入本次改动并保存；普通 XML/PNG/Lua 用 `add_packed_files`，DB/LOC TSV 用 `import_tsv`。仅对本次修改 DB 的目标 Pack 扫描 Error；仅改 UI、脚本、LOC 或图片时不追加 Pack 回读、重开或诊断。Studio 对本地 XML 的结构检查与 Pack 诊断分别记录。
 6. 由用户在游戏内按目标动作验收：初次打开、关闭再开、相关状态切换、实际点击、目标分辨率/UI缩放、必要的读档或场景重建。检查组件后状态与相关日志。Agent 不启动游戏，尚无用户结果时标注游戏未验证，并提供具体复测动作；截图或静态测试通过不能称为功能已验证。
 
 ## 容易改错的边界

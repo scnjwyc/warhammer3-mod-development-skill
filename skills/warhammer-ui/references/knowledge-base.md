@@ -24,7 +24,7 @@ python $probe inspect (Join-Path $sources 'ui/battle ui/hud_battle.twui.xml') --
 python $probe check '<改后.twui.xml>' --baseline '<改前.twui.xml>'
 ```
 
-`query` 只需 Python 标准库。`inspect/check/index` 默认加载随包 vendor 解析器，无需 GUI/Tk/Pillow；可用全局 `--studio`（置于子命令之前）或 `TWUI_STUDIO_ROOT` 指定其他可信版本。返回 `file` 为 `ui/` 起的资源路径，对应 `sources/<file>`；若要改实际 MOD，应另定位当前项目源文件，不能修改资料快照充当 MOD 修改。
+`query` 只需 Python 标准库。`inspect/check/index` 默认固定加载随包 `vendor/TWUI_Studio` 解析器，无需 GUI/Tk/Pillow，也不从当前工作目录或环境变量搜索外部代码。仅在使用者明确选择其他可信版本时，传全局 `--studio <目录>`（置于子命令之前）。返回 `file` 为 `ui/` 起的资源路径，对应 `sources/<file>`；若要改实际 MOD，应另定位当前项目源文件，不能修改资料快照充当 MOD 修改。
 
 ## 重建与结果解释
 

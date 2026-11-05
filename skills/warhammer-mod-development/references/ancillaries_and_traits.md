@@ -164,4 +164,4 @@ cm:force_add_ancillary(character, ancillary_key, force_equip, suppress_event_fee
 ## 相关参考
 - 旗帜分配与单位能力：[场景化配方](db-scenarios.md#旗帜赋予单位效果)
 - 效果与作用域：[effects_and_bundles.md](effects_and_bundles.md)
-- 本地化（装备名/描述）：[本地化技能](../../warhammer-mod-translation/SKILL.md)（装备 onscreen_name 用 `ancillaries_onscreen_name_<key>`）
+- 本地化（装备名/描述）：[本地化技能](translation/index.md)（装备 onscreen_name 用 `ancillaries_onscreen_name_<key>`）
