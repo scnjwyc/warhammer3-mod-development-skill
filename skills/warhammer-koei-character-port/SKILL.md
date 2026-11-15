@@ -1,11 +1,13 @@
 ---
-name: warhammer-wo4-character-port
-description: "将无双大蛇4（WO4 / Warriors Orochi 4）角色移植到全面战争战锤3／无双英灵录，或继续修正现有移植；覆盖模型骨架贴图、特色动作与特效、全动作HTML审核、原版及民间皮肤选型、兵牌立绘与换装接线。"
+name: warhammer-koei-character-port
+description: "将光荣游戏角色移植到全面战争战锤3／无双英灵录，或继续修正现有移植；覆盖无双大蛇4（WO4）、真三国无双8／帝国（DW9／DW9E）的资源提取与身份链、模型骨架贴图、武器动作特效、皮肤与画像接线及全部动作HTML审核。"
 ---
 
-# 无双大蛇4角色移植
+# 光荣游戏角色移植
 
 完成可由战锤3加载、可逐动作审核和可按稳定编号换装的角色。原作索引、个案参数和旧工具不作为跨角色默认值。
+
+按源游戏选择格式分支。WO4与DW9E已有流程；DW9本篇及其他光荣游戏先核对实际容器、G1M／G2A版本和角色关系，不把同厂游戏视为同一种格式。
 
 ## 先接续当前角色
 
@@ -13,18 +15,21 @@ description: "将无双大蛇4（WO4 / Warriors Orochi 4）角色移植到全面
 
 新角色可先使用独立测试补丁，目标以使用者当前要求和项目映射为准。复用已有活动补丁；没有映射时，先确认真实游戏目录和项目命名约定，再登记源目录与目标Pack。已经整合的角色沿活动映射维护，不重建退役补丁；合并本体及工坊发布需用户明确要求。
 
-随包内容、使用者提供的工具与资源及最小试转流程见[工具与输入](references/portable-toolchain.md)。所有资料与报告脚本均在本合集内；本包不包含游戏素材或自动提取／格式转换器。工作区`AGENTS.md`决定工具和Pack工作流。Agent不启动、重启游戏或间接通过Steam／启动器启动；转换和预览使用后台程序库／CLI，实际AE画面用不干扰桌面的后台方式采集。
+随包内容、使用者提供的工具与资源及最小试转流程见[工具与输入](references/portable-toolchain.md)。所有资料与报告脚本均在本合集内；本包含已验证DW9E版本的只读容器提取器与G2A采样器，不含游戏素材或模型／特效格式转换器。工作区`AGENTS.md`决定工具和Pack工作流。Agent不启动、重启游戏或间接通过Steam／启动器启动；转换和预览使用后台程序库／CLI，实际AE画面用不干扰桌面的后台方式采集。
 
 按当前阶段读取资料：
 
 | 当前工作 | 先读 |
 |---|---|
+| DW9／DW9E分卷解包、个人与武器动作库、socket／飞盾、帧数或旧资源混入 | [真三8／帝国专门流程](references/dw9e-import.md)，先核对版本；随包只读提取器和G2A采样器见该页 |
 | 解包、模型骨架、贴图、全动作移植、移动与战役适配 | [资源与动作流程](references/assets-and-actions.md)；通用[格式转换](../warhammer-mod-development/references/external-model-animation-import.md) |
 | 普攻／无双特效、逐次命中、击飞与性能 | [特效和战斗判定](references/vfx-and-combat.md)；通用[原作特效](../warhammer-mod-development/references/external-vfx-import.md) |
 | 所有原版／民间皮肤目录、已选外观接线、兵牌立绘 | [皮肤与美术流程](references/skins-and-art.md)；共用[兵牌立绘标准](../warhammer-mod-development/references/character-portraits.md) |
 | 模型贴图动作特效完成后的全动作报告、皮肤选择报告 | [报告与审核](references/reports-and-review.md)；[报告清单格式](references/report-manifests.md) |
 | 颈部异常、受阻空跑／回跳、动作池或击飞失效 | 通用[比例、动作和运行判定](../warhammer-mod-development/references/imported-character-runtime.md) |
+| 钻地／下沉、攻击位移回跳、合成收招回原点；新移植交付前也检查 | [高度与落点验收](../warhammer-mod-development/references/grounding-and-root-motion.md) |
 | 漏盾牌、已选中攻击却不起手、剑影像乱码、换装列表被覆盖 | [女娲移植复盘](references/nvwa-port-lessons.md)，含排查顺序与复用边界 |
+| 攻击伤害／击飞错拍、攻击前冲回跳、走跑切换、起步像跑步机或循环停腿 | [战斗与移动验收](references/combat-and-locomotion-acceptance.md)；新角色及已有移植修正均执行 |
 
 ## 交付顺序与完成条件
 
@@ -32,7 +37,7 @@ description: "将无双大蛇4（WO4 / Warriors Orochi 4）角色移植到全面
 
 用当前角色表→模型／骨架／动作／武器／FX关系定位资源，记录来源、版本、索引、哈希和缺失项。身体、武器、布料、头饰及辅助骨共同核对。先小范围转换一套原作外观和一段明确动作，再扩展；不要靠骨数相同或相邻容器猜角色。
 
-完成条件：原始资源可追溯，身体、装备、骨架和动作确属该角色，活动文件清单明确。
+完成条件：原始资源可追溯，身体、骨架、个人动作、共用武器库及用户指定替换的身份依据分明，活动文件清单明确。
 
 ### 2. 整理原版与民间皮肤，交给用户挑选
 
@@ -50,7 +55,9 @@ description: "将无双大蛇4（WO4 / Warriors Orochi 4）角色移植到全面
 
 完成条件：实际运行格式、槽位与骨架一致，动作库／实际导入／候选／取消清单分明，所有导入动作有源与目标映射。
 
-移动接入前按[资源与动作流程](references/assets-and-actions.md)分别验收根位移循环、接敌微动下的起停规则与真实过渡；开发中的动作生成器也须保留修正，不能只修一次输出文件。
+首次交付前执行[高度与落点验收](../warhammer-mod-development/references/grounding-and-root-motion.md)：检查当前全部活动攻击及其前后状态、合成收招与外观分支；用固定地面／镜头核对真实资源，并同步生成器。高度正常和落点承接分别记录，离线模拟不作为游戏实测。
+
+移动接入前按[战斗与移动验收](references/combat-and-locomotion-acceptance.md)检查循环连续性、起停／走跑切换及随实际地速变化的步频；开发中的动作生成器保留相同规则。固定速度姿态正常，只能证明该速度点。
 
 ### 4. 逐动作接入FX和原生战斗行为
 

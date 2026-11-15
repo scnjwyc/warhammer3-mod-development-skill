@@ -4,7 +4,9 @@
 
 动作配套的粒子、光束、折射和多层爆发，另读 [外部特效提取与 AE 验收](external-vfx-import.md)。模型/动作转换器成功不代表它能读取原作特效系统。
 
-导入后的颈部比例、动作变化、受阻空跑／瞬移、真实起停过渡和逐次击飞，按[外部角色运行判定](imported-character-runtime.md)复核。WO4完整任务使用[专属移植技能](../../warhammer-wo4-character-port/SKILL.md)，按全动作及皮肤报告完成用户审核。
+Unity / 断箭资源尚未提取时，先读 [资源定位与层级恢复](external-unity-asset-extraction.md)。坦克等载具的独立炮塔、多武器、轮带和实际速度问题，转入 [载具制作与排错](articulated-vehicles.md)。
+
+导入后的颈部比例、动作变化、受阻空跑／瞬移、真实起停过渡和逐次击飞，按[外部角色运行判定](imported-character-runtime.md)复核。光荣游戏完整角色移植使用[专属移植技能](../../warhammer-koei-character-port/SKILL.md)，按全动作及皮肤报告完成用户审核。
 
 ## 默认后台工作，避免占用用户桌面
 
@@ -40,7 +42,24 @@ AE 窗口、AE 转换库和 MCP 是不同层。模型/动画转换可直接使�
 | 动画包内 `animations/database/battle/bin/<set>.bin` | 集合名、骨架名、槽 ID、动画引用及武器标志均明确；独立命名，不覆盖全局原版集合 |
 | VMD → WSMODEL → RMV2 / 材质 | 逐级解析实际使用的文件，防止仅改 RMV2 内置材质但 WSMODEL 继续覆盖旧值 |
 
-逆矩阵的行列、转置和坐标转换由 AE 实现决定，不跨格式照抄矩阵数组。可验证绑定世界矩阵与解码后的逆矩阵相乘接近单位矩阵，并拿一个已有正常骨架交叉验证写入器。
+### 父子空间与逆绑定矩阵
+
+明确矩阵约定后再写文件。使用列向量时，`W_child = W_parent @ L_child`；目标世界位置通过 `inverse(W_parent)` 换回父局部位置，目标世界朝向也通过父变换求解。世界“上下”可能对应父局部的另一根轴；含缩放时使用完整仿射变换并正确分解/烘焙，不只对局部平移逐分量缩放。
+
+已核对的 CA inverse bind 布局为：版本与骨数两个 little-endian uint32 后，每骨 12 个 float、48 字节，顺序为 `M11 M21 M31 M12 M22 M32 M13 M23 M33 M14 M24 M34`。以下采用 NumPy 列向量仿射矩阵，依赖 NumPy；AE 内部的行向量/转置约定需先转换：
+
+```python
+payload = inverse[:3, :].T.astype('<f4').tobytes()
+decoded = np.eye(4)
+decoded[:3, :] = np.frombuffer(payload_from_disk, '<f4').reshape(4, 3).T
+assert np.allclose(rest_world @ decoded, np.eye(4), atol=1e-6)
+```
+
+校验实际写出的磁盘字节、骨数与文件长度，再拿已有正常骨架交叉验证；写入器和读取器共享同一错误仍可能自行回环通过。优先继续使用 AE `GameSkeleton.CreateInvMatrixFile`，不将上述布局推广到其他格式。
+
+修挂点时同步 skeleton、tech、idle、persistent 和实际运动片段。通道映射 `-1` 表示无通道，不能当数组负索引；保留未驱动语义，需展开时使用对应骨架基姿态。静态通道（映射 ≥10000）和动态通道分别处理，改共享通道前先拆分其使用者。完整动作与各 LOD 都需采样，不能只检查 rest 中网格和 inverse 互相抵消后的外观。
+
+RMV2 顶点布局按版本和 vertex type 共同选择。已核对的 v7/type 3（Weighted2）步长为 28 字节，含两个骨索引字节和两个权重字节；它不是四权重格式。改变网格后重算各 LOD/mesh 的 offset、size、count 与 bounds；保留原 header 拼回载荷只适合验证无改动回环，不能作为修改后重建方法。
 
 ## 材质与配件要分别核对
 

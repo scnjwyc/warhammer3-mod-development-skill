@@ -24,17 +24,7 @@
 
 ## Bonus junction 的精确结构
 
-以下是 2026-10-08 本地导出的列顺序示例，更新后重新核对：
-
-| 表 | 列顺序 | 常见用途 |
-|---|---|---|
-| `effect_bonus_value_unit_ability_junctions_tables` | `effect, bonus_value_id, unit_ability` | 能力 enable、overcast、cooldown 等 |
-| `effect_bonus_value_unit_attribute_junctions_tables` | `bonus_value_id, effect, unit_attribute` | 原版单位属性 |
-| `effect_bonus_value_faction_junctions_tables` | `bonus_value_id, effect, faction` | 特定派系外交等 |
-| `effect_bonus_value_unit_list_junctions_tables` | `bonus_value_id, unit_list, effect` | 单位列表容量 |
-| `effect_bonus_value_unit_set_unit_ability_junctions_tables` | `bonus_value_id, effect, unit_set_ability` | 指定 unit set 的能力 |
-
-表之间列顺序与目标语义不同，禁止用一种通用三列模板直接生成所有 junction。`effect_bonus_value_basic_junction_tables` 的实际名称是单数 `junction`；不要猜测存在等价复数表或版本迁移规则。其他表逐个读取当前表头和 schema。
+各张 bonus junction 的列顺序和目标语义不同。写入前读当前表头和 schema，禁止用一种通用三列模板生成所有 junction。`effect_bonus_value_basic_junction_tables` 的实际名称是单数 `junction`；不要猜测存在等价复数表或版本迁移规则。其他表逐个读取当前表头和 schema。
 
 `unit_set_ability` 引用 `unit_set_unit_ability_junctions_tables.key`，不是直接填 `unit_sets.key`。资源消耗的 `resource_cost_pooled_resource_junctions_tables.pooled_resource_factor` 引用 `pooled_resource_factor_junctions_tables.unique_id`，不是 `pooled_resource_factors.key`；同名记录容易掩盖这个错误。
 

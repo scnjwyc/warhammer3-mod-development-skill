@@ -1,4 +1,4 @@
-"""Build self-contained WO4 action/skin reviews from recorded media, offline."""
+"""Build self-contained Koei character action/skin reviews from recorded media, offline."""
 from __future__ import annotations
 
 import argparse

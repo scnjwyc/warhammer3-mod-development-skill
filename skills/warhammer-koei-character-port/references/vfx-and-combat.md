@@ -59,3 +59,7 @@ Native Hook只在当前EXE完整身份／签名和ABI证据成立时使用，更
 - 普通AE完整动作带真实FX播放，起手／爆发／尾迹／收尾及多角度检查。游戏内实际连击、击飞与性能由用户操作游戏确认。
 
 完整源特效制作方法见[通用特效流程](../../warhammer-mod-development/references/external-vfx-import.md)，阈值与移动教训见[运行判定](../../warhammer-mod-development/references/imported-character-runtime.md)。
+
+## 逐招接触与移动验收
+
+逐招接触账目、伤害与纯物理批次、实际有效槽位与变速步频检查见[战斗与移动验收](combat-and-locomotion-acceptance.md)。攻击前冲保留落点；运动参考根与身体循环分别验收，不将整库根清零。

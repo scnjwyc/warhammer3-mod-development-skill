@@ -1,0 +1,4 @@
+interface:
+  display_name: "光荣游戏角色移植"
+  short_description: "WO4与真三8／帝国资源、模型、武器动作、皮肤和全动作审核"
+  default_prompt: "使用 $warhammer-koei-character-port 按源游戏分支完成光荣游戏角色移植，提供全部动作审核和皮肤选择报告。"

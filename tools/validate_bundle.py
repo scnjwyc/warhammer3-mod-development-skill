@@ -28,7 +28,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_SKILLS = {
-    'warhammer-mod-development', 'warhammer-ui', 'warhammer-wo4-character-port',
+    'warhammer-mod-development', 'warhammer-ui', 'warhammer-koei-character-port',
 }
 RETIRED_SKILLS = {
     'warhammer-mod-character-creation', 'warhammer-mod-translation',
@@ -285,9 +285,14 @@ def relocated_smoke():
                        'source_kind': 'official', 'source': 'Bundled documentation image as a test fixture',
                        'media': [{'path': 'capture.png', 'kind': 'image', 'origin': 'author_capture'}]}],
         }), encoding='utf-8')
-        commands.append(('wo4-review', [sys.executable,
-                         str(root / 'skills/warhammer-wo4-character-port/scripts/build_review_report.py'),
+        commands.append(('koei-review', [sys.executable,
+                         str(root / 'skills/warhammer-koei-character-port/scripts/build_review_report.py'),
                          str(review_manifest), '--output', str(fixtures / 'review.html')]))
+        koei = root / 'skills/warhammer-koei-character-port/scripts'
+        commands.extend([
+            ('dw9e-archive-tests', [sys.executable, str(koei / 'test_dw9e_archive.py')]),
+            ('dw9e-g2a-tests', [sys.executable, str(koei / 'test_dw9e_g2a.py')]),
+        ])
         export = fixtures / 'export/db/sample_tables'
         export.mkdir(parents=True)
         shutil.copyfile(table, export / 'data__.tsv')
@@ -304,6 +309,8 @@ def relocated_smoke():
                                     cwd=working, env=env, capture_output=True, text=True, encoding='utf-8')
             if result.returncode:
                 errors.append(f'Relocation {name} failed: {result.stderr or result.stdout}')
+            elif name.startswith('dw9e-'):
+                continue  # The isolated standard-library suites assert format boundaries.
             elif name.startswith('loc-'):
                 if 'A' + chr(92) * 2 + 'nB' not in loc.read_text(encoding='utf-8'):
                     errors.append(f'Relocated LOC helper did not normalize the fixture: {name}')
@@ -323,17 +330,17 @@ def relocated_smoke():
                     evidence = json.loads((fixtures / 'evidence/manifest.json').read_text(encoding='utf-8'))
                     if evidence.get('summary', {}).get('matched_error_line_count', 0) != 2:
                         errors.append('Relocated MCP evidence omitted synthetic error lines')
-                if name == 'wo4-review':
+                if name == 'koei-review':
                     page = (fixtures / 'review.html').read_text(encoding='utf-8')
                     if not data.get('review_ready') or data.get('actual_ids') != ['O01']:
-                        errors.append('Relocated WO4 report did not cover its fixture')
+                        errors.append('Relocated Koei report did not cover its fixture')
                     embedded = re.search(r'<script id="report-data" type="application/json">(.*?)</script>', page, re.S)
                     assets = json.loads(embedded[1]).get('assets', {}) if embedded else {}
                     image_sha = digest(fixtures / 'capture.png')
                     uri = assets.get(image_sha, '')
                     if (not uri.startswith('data:image/png;base64,')
                             or hashlib.sha256(base64.b64decode(uri.partition(',')[2])).hexdigest() != image_sha):
-                        errors.append('Relocated WO4 report failed to embed its local image bytes')
+                        errors.append('Relocated Koei report failed to embed its local image bytes')
         return {'commands': len(commands), 'node_audit': 'checked' if node else 'not_checked: Node.js absent', **counts}, errors
 
 

@@ -24,15 +24,4 @@
 - `bm:spawn_vortex` 的 `pcall` 成功只代表调用未抛错，不能作为特效已生成的证据。需要可靠的多段原生涡流时，以 `unit_special_abilities` 的 `vortex` 引用配合 `perform_special_ability_ground` 为实现路径，并用日志与游戏内效果分别验收。
 - 回归检查至少覆盖：助手技能 UI 隐藏与单位预挂、战斗开始禁用、施法窗口内唯一启用点、施法后禁用、每段独立 key、无 `spawn_vortex` 依赖；随后运行 Lua/TSV 校验。只有本次改 DB 的目标 Pack 才做 Error 诊断，仅改 Lua 不额外扫描。
 
-## 五行罗盘专项
-
-### 3.1 五行罗盘冷却注意事项
-
-- `wh3_main_effect_campaign_compass_coodown_mod` 只影响罗盘选择冷却修正值，不能用来立即清除当前 `WOM_COMPASS_SCRIPT_INTERFACE:get_compass_cooldown()` 或 UI `CompassCooldown`。
-- 不要把这个 effect 或临时自定义 effect bundle 当作“立即重置五行罗盘冷却”的修复方案。
-- `cm:set_next_winds_of_magic_compass_selection_cooldown(faction, 0)` 可以设置派系下一次罗盘选择冷却，但未证明能清掉当前 `CompassCooldown`；必须用 `cm:model():world():winds_of_magic_compass():get_faction_cooldown(faction_key)`、`get_compass_cooldown()` 和最新 `script_log_*.txt` 验证。
-- 如果需求是立即切换罗盘方向，应优先检查 UI/CCO 流程，例如 `CanChangeDirection`、`ChooseCompassDirection`、`skip_cooldown_confirmation_holder`，不要先猜 DB/effect workaround。
-- 截至本地源码验证，没有 Lua setter 能直接把当前全局 `CompassCooldown` 写成 0；可实现的是走原版“跳过当前冷却”机制。
-- 原版 `skip_cooldown_confirmation_holder` 的 `button_tick` 只播放动画/关闭确认框，不会执行 `ChooseCompassDirection`；实测只在 `button_tick` 中调用 `ChooseCompassDirection(StoredContext("CcoCampaignWomCompassDirection"))` 仍可能无效，因为弹窗确认时存储的方向上下文不可靠。
-- 若要验证 UI 绕过路径，优先改方向按钮自身的 `ContextCommandLeftClick`。该回调已有 `CcoCampaignFactionWomCompass fac, CcoCampaignWomCompassDirection dir`，可直接测试 `fac.ChooseCompassDirection(dir)`，并用 `WoMCompassUserDirectionSelectedEvent` 日志确认是否进入模型层。
-- 如果希望跳过当前冷却不消耗方向能量，将 `campaign_variables_tables` 的 `winds_of_magic_compass_selection_cost_per_turn_on_cd` 覆盖为 `0.0000`；再配合 `cm:set_next_winds_of_magic_compass_selection_cooldown(faction, 0)` 清掉派系层 `FactionCooldown`。
+五行罗盘冷却不在这里展开。只有任务确实是罗盘冷却或立即改向时，才读 [罗盘冷却旧调查](compass-cooldown.md)，并先按当前源码重查。
