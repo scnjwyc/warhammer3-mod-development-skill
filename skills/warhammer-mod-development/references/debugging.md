@@ -22,6 +22,7 @@
 - 战斗开始立即启动短期 `register_repeating_timer` 守卫；每次找到目标单位都调用 `disable_special_ability(key, true)`，连续检查到初始化窗口结束后注销计时器。这样预挂技能从战斗开始保持禁用，技能栏也不会出现助手按钮。
 - 主技能触发时按固定生命周期执行：重置助手技能冷却与使用次数 → `disable_special_ability(key, false)` → 按实际施法反馈设置等待窗口（旧案例约 500 毫秒） → `can_perform_special_ability` → `perform_special_ability_ground` → 在确认执行后禁用（旧案例约 100 毫秒）。凤凰之舞的六段、天龙乱舞的八段都遵循这一模式；`Complete` 阶段注销守卫并统一禁用。
 - `bm:spawn_vortex` 的 `pcall` 成功只代表调用未抛错，不能作为特效已生成的证据。需要可靠的多段原生涡流时，以 `unit_special_abilities` 的 `vortex` 引用配合 `perform_special_ability_ground` 为实现路径，并用日志与游戏内效果分别验收。
-- 回归检查至少覆盖：助手技能 UI 隐藏与单位预挂、战斗开始禁用、施法窗口内唯一启用点、施法后禁用、每段独立 key、无 `spawn_vortex` 依赖；随后运行 Lua/TSV 校验。只有本次改 DB 的目标 Pack 才做 Error 诊断，仅改 Lua 不额外扫描。
+- 回归检查至少覆盖：实际拥有权、UI 隐藏、战斗开始禁用、单段单次提交、每段独立 key、逐次当前位置、再次施放重置、死亡／中断／结束清理；随后运行 Lua/TSV 校验。只有本次改 DB 的目标 Pack 才做 Error 诊断，仅改 Lua 不额外扫描。
+- 无爆炸、只在起点爆炸、爆炸挤掉主动作或仅收招后出现时，读 [分层证据与已验证施法路线](character-port-failure-patterns.md)。`OWNED`、`ENABLED`、`READY`、`COMMAND_SUBMITTED`、`NATIVE_ACTIVE` 和用户可见／受击结果逐层记录，前一层不能替后一层验收。
 
 五行罗盘冷却不在这里展开。只有任务确实是罗盘冷却或立即改向时，才读 [罗盘冷却旧调查](compass-cooldown.md)，并先按当前源码重查。

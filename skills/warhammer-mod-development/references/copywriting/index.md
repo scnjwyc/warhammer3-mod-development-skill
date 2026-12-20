@@ -17,6 +17,7 @@
 
 ### 1. 叙事与机制严格分离（Lore-Stat Separation）
 - **背景文本不写系统数字**：在事件正文（`description`）、装备背景（`ancillaries_colour_text`）、技能描述（`character_skills_localised_description`）和兵牌简述中，只写局势冲突、器物来历或人物誓言，**禁止**写入 `+10 近战攻击`、`持续 5 回合`、`花费 1000 金币` 等机制字眼（游戏 UI 会通过 Payload、Effect Bundle 或 Phase 自动渲染数值）。
+- **神器描述写背景**：装备悬浮说明 `ancillaries_colour_text_*`、自动解锁节点的 `character_skills_localised_description_*`、神器绑定战斗能力的 `unit_abilities_tooltip_text_*` 都写器物来历、战事或传承。属性、作用范围、持续时间及状态交由原生装备效果行和能力阶段呈现；「获得专属装备」使用技能的 `effects_description_*` 效果行。验收时同时核对中英文三处描述和对应效果行。
 - **设计稿三栏分离**：编写 Markdown 剧情/事件设计稿时，将 `title`（标题）、`body`（纯叙事正文）、`hint`（触发条件、费用与具体数值提示）分开陈列。
 
 ### 2. 原版事件句法：局势与利害优先，拒绝舞台调度腔

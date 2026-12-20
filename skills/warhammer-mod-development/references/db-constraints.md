@@ -26,4 +26,13 @@
 - 建筑效果直接写 `building_effects_junction_tables`，不经过 `effect_bundles_to_effects_junctions_tables`。
 - 单位直接挂能力的表名是 `land_units_to_unit_abilites_junctions_tables`。原版拼写是 `abilites`，不要改成正确拼写后找不到表。
 
+## 自定义战斗权限（防重复兵牌）
+
+`units_custom_battle_permissions_tables` 控制单位在自定义战斗选兵栏的可见性。战锤 3 自定义战斗按 `units_to_groupings_military_permissions_tables` 的军阵分组展示单位，**不是**按战役子派系分栏：
+
+- **同一 `unit`（含每个独立坐骑变体）在同一自定义战斗军阵内只登记 1 行**，选取该阵营的一个代表派系即可。
+- **禁止**把战役中所有可招募子派系列表直接复制到 `units_custom_battle_permissions_tables`；写多行会导致自定义战斗界面出现多张重复兵牌。
+- 多子派系战役招募资格写在 `building_units_allowed_tables` / `faction_agent_permitted_subtypes_tables`；只有确需跨多个独立自定义战斗军阵开放时，才为每个目标军阵各写 1 个代表派系。
+- 新增或修改单位 DB 后，导入 Pack 前必须按 `unit` 统计 `units_custom_battle_permissions_tables` 行数，确认无同军阵重复。
+
 效果 junction 的列序和引用目标见 [效果系统职责](effects_and_bundles.md)。容量、禁用和旗帜链见 [场景配方](db-scenarios.md)。

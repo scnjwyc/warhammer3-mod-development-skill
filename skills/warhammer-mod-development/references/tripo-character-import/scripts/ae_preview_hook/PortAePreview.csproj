@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Child-process-only startup hook; no AE install changes. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework><UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <AssemblyName>PortAePreview</AssemblyName>
+    <AeDirectory Condition="'$(AeDirectory)' == ''">C:\Program Files\AssetEditor.CN</AeDirectory>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Shared.Core"><HintPath>$(AeDirectory)\Shared.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Shared.Ui"><HintPath>$(AeDirectory)\Shared.Ui.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Shared.GameFormats"><HintPath>$(AeDirectory)\Shared.GameFormats.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Shared.ByteParsing"><HintPath>$(AeDirectory)\Shared.ByteParsing.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="GameWorld.Core"><HintPath>$(AeDirectory)\GameWorld.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="MonoGame.Framework"><HintPath>$(AeDirectory)\MonoGame.Framework.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Editors.Shared.Core"><HintPath>$(AeDirectory)\Editors.Shared.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Editors.AnimationMeta"><HintPath>$(AeDirectory)\Editors.AnimationMeta.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="CommunityToolkit.Mvvm"><HintPath>$(AeDirectory)\CommunityToolkit.Mvvm.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

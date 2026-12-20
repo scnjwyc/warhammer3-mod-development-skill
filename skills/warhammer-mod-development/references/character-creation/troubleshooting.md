@@ -1,5 +1,35 @@
 ## 常见问题
 
+### 领主「点技能吃点却完全不生效」——招募或 art set 缺少战役 `male` 标记
+
+**症状**：女性传奇领主（或自定义可招募女性领主）在战役中学习个人线或任意角色技能时，技能点正常扣除、技能树节点显示已点亮，但角色面板属性无变化、主动/被动战斗能力不出现在兵牌上、技能效果完全不结算；而同一 MOD 中其他写法相同的领主技能生效正常。
+
+**根因**：战锤 3 引擎在战役中结算领主技能效果时依赖角色 `CHARACTER_DETAILS` 内部的 `male` 标记。原版所有女性传奇领主（妙影、卡捷琳、莫拉丝、艾拉瑞丽等）在 `campaign_character_art_sets_tables` 中都将 `is_male` 设为 `true`，且存档 `CHARACTER_DETAILS` 标志数组均包含 `male`。
+- 女性展示不受此标记影响：性别化姓名由 `agent_subtypes_tables.has_female_name=true` 与 `names_tables` 控制，模型、动作与立绘由 `art_set` / `uniform` 控制。
+- 若脚本调用 `cm:spawn_character_to_pool(..., is_male, ...)` 时误传 `is_male=false`，或 `campaign_character_art_sets_tables.is_male` 设为 `false`，角色进入战役后就会只扣技能点、不结算技能效果；若脚本参数与 art set 表的 `is_male` 不一致，还可能导致立绘或模型回退。
+
+**排查方法**：
+1. 核对 `campaign_character_art_sets_tables` 中该领主全部 art set 行的 `is_male` 列，以及脚本中 `cm:spawn_character_to_pool` 第 7 参数（`is_male`）。
+2. 对已有存档中的角色，检查运行时 `character:character_details():is_male()` / `character:is_male()`，或解压存档 CAAB ESF 检查 `CHARACTER_DETAILS` 的 `0x4f` 字符串数组：正常领主含 `male`（如 `['male', 'is_immortal']`），异常领主缺失 `male`（仅 `['is_immortal']`）。
+3. 先对照同 MOD 已生效领主的创建标记，不要在未核对 `is_male` 前反复重写技能 DB 表，也不要用回合/战前 Lua 脚本硬刷属性来掩盖问题。
+
+**新档修复**：
+- 将 `campaign_character_art_sets_tables` 对应行的 `is_male` 设为 `true`；
+- 将 `cm:spawn_character_to_pool(faction, forename, surname, clan, other, age, is_male, agent, subtype, immortal, art_set)` 第 7 参数 `is_male` 设为 `true`，与 art set 配对；
+- 保持 `agent_subtypes_tables.has_female_name=true`、女性姓名键、模型与立绘不变。
+
+**旧档兼容（已生成角色自动迁移要点）**：
+修改 DB 与生成参数只影响后续新生成的角色；旧档中已入池或已上阵的 `is_male=false` 领主仍保留旧标记，需由脚本自动替换并迁移状态：
+- **招募池未上阵**：调用 `cm:spawn_character_to_pool(..., true, ...)` 生成新实例 → `cm:reassign_ancillaries_to_character_of_same_faction(old_details, new_details)` 移交装备 → 同步等级（`cm:character_details_set_rank`）、特性与技能点 → `cm:enter_limbo` 并延迟 `cm:suppress_immortality` + `cm:kill_character_and_commanded_unit` 清理旧实例。
+- **已在地图带军**：
+  1. 先快照等级、行动力、逻辑坐标与地区、特性、常规部队（含经验与血量比例）、随军英雄、游牧建筑（`horde_details` 同时兼容 `military_force_slot_list()` 与 `slot_list()`）及剩余成长点，并通过 `CcoCampaignCharacter.SkillList` 快照所有已学非背景技能及其等级（跳过升级会自动解锁的神器节点，避免重复扣点）。
+  2. 优先尝试 `cm:replace_general_in_force(mf, subtype)` 并复核新将 `is_male()==true`；若部队类型带 `general_is_irreplaceable` 或替换出的新将仍为 `is_male=false`，保留原角色 `old_details`（避免装备丢失），回退到 `cm:spawn_character_to_pool(..., true, ...)` → `enter_limbo` + `cm:resurrect_family_member` 获取有效 `CHARACTER_SCRIPT_INTERFACE` → 用 `character_cqi:<cqi>` 调 `cm:create_force_with_existing_general` 重建军队并恢复部队、英雄、游牧建筑与坐标。
+  3. 移交装备与特性后，用 `cm:add_agent_experience(lookup, delta, true, true)` 升至原等级，再延迟调用 `cm:add_skill(new_char, skill_key, true, ignore_sp)` 自动重加全部已学技能，最后才静默销毁旧军与旧角色。
+- **迁移脚本避坑**：
+  - `cm:create_force_with_existing_general` 应传 `character_cqi:<cqi>`，不要传 `family_member_cqi:<fm_cqi>`；
+  - `cm:callback` 里的未捕获 Lua 异常会被引擎静默吞掉，迁移主流程与每个延迟回调都必须包 `pcall` 并输出阶段日志；
+  - 快速保存可能保留 `is_processing_battle=true`，判别是否正在战斗应检查 `cm:is_pending_battle_active()`，避免读档后长期推迟迁移。
+
 ### 英雄「无法入队／角色面板属性区为空」——运行时 UnitDetails 绑定或嵌入资格错误
 
 **症状**：角色能在大地图出现，点击后姓名、背景描述、头像等内容正常，但角色面板的属性/单位详情区域为空，角色不能加入军队；这不是面板 UI 打不开。姓名和描述正常只说明 agent、外观和本地化链部分成功，**不代表角色已经解析出可嵌入军队的 UnitDetails**。

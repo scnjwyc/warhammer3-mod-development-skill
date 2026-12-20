@@ -6,6 +6,8 @@
 
 Unity / 断箭资源尚未提取时，先读 [资源定位与层级恢复](external-unity-asset-extraction.md)。坦克等载具的独立炮塔、多武器、轮带和实际速度问题，转入 [载具制作与排错](articulated-vehicles.md)。
 
+无可靠骨架的 Tripo／AI 人物模型从零绑骨刷权重、头身拼接、分区减面、GLB 转 RMV2 与独立桌面 AE 预览，读 [Tripo／AI 角色导入与绑骨](tripo-character-import/index.md)。几何减面与多级 LOD 预算验收另读 [导入模型减面与 LOD 验收](model-lod-optimization.md)。
+
 导入后的颈部比例、动作变化、受阻空跑／瞬移、真实起停过渡和逐次击飞，按[外部角色运行判定](imported-character-runtime.md)复核。光荣游戏完整角色移植使用[专属移植技能](../../warhammer-koei-character-port/SKILL.md)，按全动作及皮肤报告完成用户审核。
 
 ## 默认后台工作，避免占用用户桌面

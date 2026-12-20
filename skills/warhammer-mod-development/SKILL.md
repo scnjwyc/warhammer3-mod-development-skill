@@ -5,6 +5,8 @@ description: "开发和排查战锤3 MOD：DB/TSV、Lua、版本维护、离线�
 
 # 战锤3 MOD 开发
 
+每次导入、替换或重新导出攻击动作，都必须在接入正式游戏资源后逐招验收。 执行[攻击动作导入后的逐招验收](references/imported-attack-acceptance.md)，并交付逐招结果。
+
 先读取目标项目的规则、当前源文件和 Pack 映射；按 [源文件与 Pack 工作流](references/pack-workflow.md) 完成交付。Agent 不启动游戏，游戏内验证由用户执行。当前导出和 schema 优先于本包里的历史目录。
 
 ## 高发脚本错误：WH3 的 `string.find` 不是标准 Lua 实现
@@ -17,6 +19,10 @@ local found = find_text(text, needle, 1, true) ~= nil
 ```
 
 不要改写全局 `string.find`。标准 Lua 测试可能让错误调用通过。细节见 [CA 字符串接口](references/ca-string-api.md)。
+
+## 高发脚本错误：WH3 的 `math.huge` 可能为 `nil`
+
+战役 Lua 中已实测 `math.huge` 为 `nil`。求最近/最远或最小/最大值时，用首个有效值初始化极值，并在离线 Lua 5.1 测试中移除 `math.huge` 验证实际入口，详见 [Lua 离线测试](references/lua-offline-testing.md#模拟-wh3-缺失的标准库成员)。
 
 ## 按任务读取
 
@@ -37,24 +43,29 @@ local found = find_text(text, needle, 1, true) ~= nil
 | 法术/战斗能力字段、目标与模板行差异 | [能力目标与精确比较](references/ability-targeting.md)、[能力目标模板](references/character-creation/ability-targets.md)。旧观察见 [能力坑](references/ability-pitfalls.md)，用前对照当前导出 |
 | 原版法术名、动作名或表字段 | 查当前游戏导出和本地化。包内 `references/topics/` 只是历史目录，不能代替当前导出 |
 | 战役/战斗动作、坐骑挂点、飞行与移动射击 | [动作与挂点](references/animation-and-mounts.md) |
+| 新建/导入/重建自定义角色，或转向/追击/跳劈罚站 | [全槽完整性与待机占位](references/animation-slot-completeness.md)：逐实际槽与状态核对片段语义、生成器和容器 |
 | 外观缩放、战斗实体、共享引用与 LOD | [模型与战斗判定](references/model-and-collision.md) |
 | Unity / 断箭资源定位、跨文件引用、prefab 层级与网格/材质导出 | [Unity 资源提取](references/external-unity-asset-extraction.md) |
 | 将外部模型、骨架、贴图和动作导入 Blender / Asset Editor | [外部模型与动画导入](references/external-model-animation-import.md) |
+| 无可靠骨架的 Tripo／AI 人物模型从零绑骨刷权重、头身拼接、GLB 转 RMV2 与后台 AE 预览 | [Tripo／AI 角色导入与绑骨](references/tripo-character-import/index.md) |
+| 导入模型分区减面、透明发片保护与多级 LOD 预算验收 | [导入模型减面与 LOD 验收](references/model-lod-optimization.md) |
 | 外部载具、多炮塔自主索敌、器械读条崩溃、履带车轮、选弹或实际车速异常 | [载具制作与排错](references/articulated-vehicles.md)；`scripts/audit_vehicle.py` |
 | 战舰世界/WoWS 大和号、外部战舰、飞行战舰、多炮塔与原作音效的整合复盘 | [大和号移植坑位清单](references/yamato-port-lessons.md) |
 | 原作特效提取、材质/层级/时序、后台 AE 预览或多段近战 | [外部特效与接入](references/external-vfx-import.md) |
+| 原创/移植战斗特效制作、沙箱回读预览、实机缺失与环形落点排查 | [特效制作与验收](references/vfx-production/index.md)、[特效美术判断](references/vfx-art-direction.md) |
 | 移植后颈部拉伸、受阻空跑、循环回跳、攻击不起手或击飞异常 | [外部角色运行判定](references/imported-character-runtime.md)、[角色移植故障复盘](references/character-port-failure-patterns.md) |
+| 移植攻击起手资格、CORRIDOR 中点、真实命中与纯物理击飞 | [起手资格与真实命中](references/melee-contact-eligibility.md) |
 | 外部角色钻地／下沉、攻击位移回跳、合成收招回原点；交付前预防检查 | [高度与落点验收](references/grounding-and-root-motion.md) |
 | 光荣游戏整角色移植、全部动作审核或皮肤目录 | [光荣角色移植](../warhammer-koei-character-port/SKILL.md) |
 | 视频切音、角色语音、车辆／炮击音效、Wwise事件登记、无声／覆盖或大地图杂音 | [音频与角色语音](references/audio-voiceover.md) |
 | 新建领主/英雄、无法入队、事务官行动 | [角色创建](references/character-creation/index.md) |
 | XML 布局、Lua UIComponent、CCO、界面交互 | [UI](../warhammer-ui/SKILL.md) |
-| LOC、术语、名称与效果描述 | [本地化](references/translation/index.md) |
-| 图标、MOD 封面 | [美术](references/art/index.md) |
+| LOC、术语、名称与效果描述 | [本地化](references/translation/index.md)、[效果文本规范](references/translation/effect-text.md) |
+| 图标、普通兵牌、MOD 封面 | [美术](references/art/index.md)、[普通单位兵牌](references/art/unit-cards.md) |
 | 人物兵牌、横幅立绘、画风、换装头像 | [人物画像](references/character-portraits.md) |
 | 事件、技能和装备背景文案 | [文案](references/copywriting/index.md) |
 | DDS 发灰、发白、BC6H 误用或贴图回滚 | [角色贴图](references/character-textures/index.md)；`scripts/textures/` |
-| 手指扭曲、模型拉伸、RMV2 与真实动作不匹配 | [RMV2 骨架修复](references/rmv2-skeleton/index.md) |
+| 手指扭曲、模型拉伸、RMV2 与真实动作不匹配，或保留原身体用原版动作驱动专属骨架 | [RMV2 骨架修复](references/rmv2-skeleton/index.md) |
 | 战役组一对一、展示载荷不发奖、池资源或装备静默失败 | [DB 约束](references/db-constraints.md) |
 | 五行罗盘冷却或立即改向 | [罗盘冷却旧调查](references/compass-cooldown.md)，用前重查 |
 

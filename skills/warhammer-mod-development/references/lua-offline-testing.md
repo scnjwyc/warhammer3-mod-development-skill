@@ -77,6 +77,24 @@
 
 ## 契约来源
 
+## 模拟 WH3 缺失的标准库成员
+
+Lua 版本匹配只解决语法和语言语义问题。对于实机证据已确认缺失或被替换的标准库成员，在隔离的测试环境中复现对应契约，并执行触发该成员的实际功能入口。
+
+**战役 Lua 中已实测 `math.huge` 为 `nil`。** 求极值时用首个有效值初始化，空集合按调用者约定处理：
+
+```lua
+local nearest
+for _, distance in ipairs(valid_distances) do
+    if nearest == nil or distance < nearest then
+        nearest = distance
+    end
+end
+-- 空集合时保持 nil，由调用者处理。
+```
+
+在专用 Lua 5.1 测试进程或独立 Lua VM 中，加载待测源码前设置 `math.huge = nil`，通过实际入口复现并验证修复。标准 Lua 5.1 自带 `math.huge`，不手动移除会放过这类故障。
+
 - 当前原版脚本/文档优先。监听器参考 [lib_core.lua](../../warhammer-ui/references/sources/vanilla/script/_lib/lib_core.lua) 中 `add_listener`、事件分发与 `remove_listener`；文件是快照，更新后核对当前版本。
 - Lua 5.1 的 [方法调用](https://www.lua.org/manual/5.1/manual.html#2.5.8)、[load](https://www.lua.org/manual/5.1/manual.html#pdf-load) 与 [loadstring](https://www.lua.org/manual/5.1/manual.html#pdf-loadstring)。
 - Lupa 的 [运行版本、表与返回值说明](https://github.com/scoder/lupa)；互操作规则结合当前安装版本实测。

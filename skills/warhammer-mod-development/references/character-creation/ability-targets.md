@@ -9,8 +9,8 @@
 | 字段 | 值 | 说明 |
 |---|---|---|
 | `affect_self` | `true` | "作用于自身"靠它表达 |
-| `target_self` / `target_friends` / `target_enemies` / `target_ground` | 全 `false` | 本模板点击即生效；其它能力的选择方式另核对原版基准 |
-| `num_effected_friendly_units` / `num_effected_enemy_units` | `0` / `0` | 本模板取值；不对全部自增益强制归零或钳制到 >=1 |
+| `target_self` / `target_friends` / `target_enemies` / `target_ground` | 全 `false` | 本模板点击即生效（注意：`target_self=true` 反而可能弹出选取目标的光标，具体行为按当前原版模板核对） |
+| `num_effected_friendly_units` / `num_effected_enemy_units` | `0` / `0` | 本模板取值；纯自身增益非 0 可能使 UI 多出受影响部队行，其他范围模板按原版对照 |
 | `effect_range` / `target_intercept_range` | `0.0000` | |
 | `targetting_aoe` | `wh_abilities_generic_buff_no_ring` | 自身技能不画范围圈 |
 | `unit_abilities.type` | `wh_type_augment` | |

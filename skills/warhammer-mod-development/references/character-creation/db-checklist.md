@@ -15,7 +15,7 @@
 | `battle_entities_tables` | `key` | 自定义实体或复用原版 |
 | `melee_weapons_tables` / `missile_weapons_tables` | `key` | 用原版武器可跳过；自定义武器表只管数值，模型由 variantmeshes 挂载 |
 | `unit_attributes_groups_tables` + `unit_attributes_to_groups_junctions_tables` | — | **只能用原版属性键**，禁止自定义属性 |
-| `unit_set_to_unit_junctions_tables`、`units_to_groupings_military_permissions_tables`、`ui_unit_bullet_point_unit_overrides_tables`、`units_custom_battle_permissions_tables` | — | 单位分组、兵种说明、自定义战斗可见性 |
+| `unit_set_to_unit_junctions_tables`、`units_to_groupings_military_permissions_tables`、`ui_unit_bullet_point_unit_overrides_tables`、`units_custom_battle_permissions_tables` | — | 单位分组、兵种说明、自定义战斗可见性（**`units_custom_battle_permissions_tables` 每个 `unit` 在同军阵只能写 1 个代表派系，禁枚举战役子派系，否则自定义战斗重复出兵牌**） |
 | `cdir_military_generator_unit_qualities_tables` | `unit_key` | **军事生成质量**：核对每个战役单位变体（含坐骑）的条目，见下节 |
 
 ### 军事生成质量（检查项）
@@ -41,7 +41,7 @@
 | 表 | 主键 | 要点 |
 |---|---|---|
 | `agent_subtypes_tables` | `key` | `is_caster`、`associated_unit_override`→main_unit、`recruitment_category`（领主=`legendary_lords`）、`can_equip_ancillaries` |
-| `campaign_character_art_sets_tables` | `art_set_id` | **含备用服装在内的全部 art set 都要登记** |
+| `campaign_character_art_sets_tables` | `art_set_id` | **含备用服装在内的全部 art set 都要登记**；**女性传奇领主/可招募领主须设 `is_male=true`**（对齐原版妙影、卡捷琳、莫拉丝、艾拉瑞丽），并与 `cm:spawn_character_to_pool` 第 7 参数 `is_male` 配对，避免战役中点技能扣点却不生效（见 [领主性别标记排查](troubleshooting.md#领主点技能吃点却完全不生效招募或-art-set-缺少战役-male-标记)） |
 | `campaign_character_arts_tables` | 数字 id | `uniform`、`land_animation`（骨骼匹配）、海战 uniform/动画照抄同文化原版角色 |
 | `campaign_to_agent_subtypes_tables` | subtype+campaign | 如 `wh3_main_combi` |
 | `faction_agent_permitted_subtypes_tables` | agent+faction+subtype | **按设计允许的派系列表登记**；需要全文化招募时枚举该文化全部派系，不把示例许可扩展给设计未授权的派系 |

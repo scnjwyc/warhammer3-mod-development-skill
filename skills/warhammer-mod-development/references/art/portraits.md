@@ -6,7 +6,7 @@
 
 ### 角色与普通单位的资源差异
 
-- 普通单位通常主要看 `unit_variants_tables.unit_card`，对应资源为 `ui/units/icons/<unit_card>.png`；大图通常在 `ui/units/infopics/<unit_card>.png`。
+- 常规部队使用 [普通单位兵牌流程](unit-cards.md)（`ui/units/icons/<unit_card>.png` 与 `ui/units/infopics/<unit_card>.png`）。
 
 - 角色在自定义战斗中还要看 `units_custom_battle_permissions_tables.general_unit`、`unit`、`faction` 和 `general_portrait`。其中 `general_portrait` 通常直接写完整路径，例如 `ui/portraits/portholes/no_culture/<key>.png`。
 

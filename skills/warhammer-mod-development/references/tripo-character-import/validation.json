@@ -1,0 +1,90 @@
+{
+  "date": "2026-11-12",
+  "environment": {
+    "os": "Windows",
+    "blender": "5.1.2",
+    "asset_editor_cn": "3.0.0",
+    "dotnet": "10"
+  },
+  "scope": "Bundled-tool reproduction on existing Kikyo assets in a disposable folder; no role source/Pack modifications",
+  "csharp": {
+    "adapter_build": "passed",
+    "preview_hook_build": "passed",
+    "warnings": 0,
+    "errors": 0
+  },
+  "bridge": {
+    "skeleton": "humanoid01b",
+    "bones": 89,
+    "slots": 319,
+    "local_anim_instances": 315,
+    "missing_anims": 0,
+    "missing_meta": 0,
+    "sampled_categories": 11,
+    "missing_required_clip_exit_code": 2
+  },
+  "blender": {
+    "export_glb": "passed",
+    "readonly_import_dump": "passed",
+    "source_meshes": 5,
+    "bone_display_helpers_excluded": [
+      "Icosphere"
+    ],
+    "corner_uv_preserved": true
+  },
+  "conversion": {
+    "passed": true,
+    "skeleton": "humanoid01b",
+    "skeletonBones": 89,
+    "meshes": 5,
+    "vertices": 75143,
+    "triangles": 78820,
+    "failures": []
+  },
+  "explicit_material_map_and_mask": "passed",
+  "utilities": {
+    "lbs_roundtrip_residual": 0.0,
+    "invalid_weights_rejected": true,
+    "singular_blend_rejected": true,
+    "quantization_sum_255": true,
+    "edge_strain": "passed",
+    "hair_atlas_size": [
+      16,
+      16
+    ],
+    "hair_atlas_range": [
+      8,
+      55
+    ],
+    "dds": {
+      "width": 4096,
+      "height": 4096,
+      "format": "BC1_UNORM_SRGB",
+      "mips": 13,
+      "payload": "passed"
+    }
+  },
+  "actual_ae": {
+    "slots": [
+      "STAND",
+      "RUN_1",
+      "AIM_LEVEL"
+    ],
+    "frames": 15,
+    "unique_frame_hashes": 15,
+    "sample_fps": 2,
+    "render_and_present_wait": "passed",
+    "owned_child_closed": true,
+    "user_desktop_switched": false,
+    "mouse_keyboard_input": false
+  },
+  "rebuilt_rmv2_sha256": "97d275139d4eced31f1c59f10bdbb8f66beba459cbd19552c62960ac385db158",
+  "limits": [
+    "Full per-character topology segmentation and weight anchors remain artist/model dependent.",
+    "Tool smoke test did not re-run all 225 historical AE frames.",
+    "Seek captures do not certify real-time metadata/weapon behavior.",
+    "Game integration and in-game behavior were not tested."
+  ],
+  "game_started": false,
+  "pack_saved": false
+}

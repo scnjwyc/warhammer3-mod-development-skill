@@ -1,5 +1,7 @@
 # 动作键、骨架与骑手挂点
 
+新建/导入/重建自定义角色，或遇到转向、追逃、冲刺后罚站时，先做[全槽完整性与待机占位检查](animation-slot-completeness.md)。不仅验证攻击引用，还要逐方向核对转向及移动/反应状态的真实片段语义，并同步生成器与容器。
+
 ### 大地图与战斗骑手骨骼、动作匹配
 
 - 大地图角色的 `campaign_character_arts_tables.land_animation`、`campaign_mount_animation_set_overrides_tables.character_animation_set` 与 `rider_animation_set` 必须和骑手模型的骨骼类型一致；不得因角色外观或性别而跨骨骼套用动作。

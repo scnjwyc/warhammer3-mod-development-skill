@@ -10,7 +10,7 @@
 | [warhammer-ui](skills/warhammer-ui/SKILL.md) | TWUI XML、布局、CCO、运行时与离线查询 |
 | [warhammer-koei-character-port](skills/warhammer-koei-character-port/SKILL.md) | WO4、DW9／DW9E 模型/动作/特效移植流程、原版与民间皮肤、全部动作 HTML 审核与报告生成器 |
 
-开发技能内的专项入口：[角色创建](skills/warhammer-mod-development/references/character-creation/index.md)、[本地化](skills/warhammer-mod-development/references/translation/index.md)、[文案](skills/warhammer-mod-development/references/copywriting/index.md)、[人物画像](skills/warhammer-mod-development/references/character-portraits.md)、[角色贴图](skills/warhammer-mod-development/references/character-textures/index.md)、[RMV2 骨架修复](skills/warhammer-mod-development/references/rmv2-skeleton/index.md)、[模型与动作导入](skills/warhammer-mod-development/references/external-model-animation-import.md)、[原作特效](skills/warhammer-mod-development/references/external-vfx-import.md)、[语音与 Wwise](skills/warhammer-mod-development/references/audio-voiceover.md)、[DLL 维护](skills/warhammer-mod-development/references/dll-maintenance.md)。
+开发技能内的专项入口：[角色创建](skills/warhammer-mod-development/references/character-creation/index.md)、[本地化](skills/warhammer-mod-development/references/translation/index.md)、[效果文本](skills/warhammer-mod-development/references/translation/effect-text.md)、[文案](skills/warhammer-mod-development/references/copywriting/index.md)、[普通单位兵牌](skills/warhammer-mod-development/references/art/unit-cards.md)、[人物画像](skills/warhammer-mod-development/references/character-portraits.md)、[角色贴图](skills/warhammer-mod-development/references/character-textures/index.md)、[RMV2 骨架修复](skills/warhammer-mod-development/references/rmv2-skeleton/index.md)、[模型与动作导入](skills/warhammer-mod-development/references/external-model-animation-import.md)、[Tripo／AI 绑骨导入](skills/warhammer-mod-development/references/tripo-character-import/index.md)、[模型减面与 LOD](skills/warhammer-mod-development/references/model-lod-optimization.md)、[起手资格与真实命中](skills/warhammer-mod-development/references/melee-contact-eligibility.md)、[原作特效](skills/warhammer-mod-development/references/external-vfx-import.md)、[特效制作与验收](skills/warhammer-mod-development/references/vfx-production/index.md)、[特效美术判断](skills/warhammer-mod-development/references/vfx-art-direction.md)、[语音与 Wwise](skills/warhammer-mod-development/references/audio-voiceover.md)、[DLL 维护](skills/warhammer-mod-development/references/dll-maintenance.md)。
 
 外部载具另有 [Unity 资源提取](skills/warhammer-mod-development/references/external-unity-asset-extraction.md) 与 [炮塔、多武器、履带和实际车速排查](skills/warhammer-mod-development/references/articulated-vehicles.md)，随包提供标准库只读车速审计工具，不依赖原 BMPT 工程。
 
@@ -50,6 +50,6 @@ python -X utf8 -B -m unittest discover -s <本包目录>/skills/warhammer-mod-de
 
 角色报告的可选浏览器回归另按 [测试依赖](skills/warhammer-koei-character-port/scripts/requirements-review.txt) 配置 FFmpeg/Playwright，再给测试脚本加 `--browser`；核心生成和标准库回归不需要它们。
 
-更新文件后用 `python -X utf8 tools/validate_bundle.py --write-manifest` 更新 [manifest.json](manifest.json)，再运行完整校验。本次更新及验证见 [2026-11-15 同步记录](docs/sync-2026-11-15.md)，前次记录见 [2026-11-05 自包含检查](docs/sync-2026-11-05.md)。
+更新文件后用 `python -X utf8 tools/validate_bundle.py --write-manifest` 更新 [manifest.json](manifest.json)，再运行完整校验。本次更新及验证见 [2026-12-20 同步记录](docs/sync-2026-12-20.md)，前次记录见 [2026-11-15 同步记录](docs/sync-2026-11-15.md)。
 
 同日新增的 Unity/载具专题与只读车速工具见 [载具合并记录](docs/sync-vehicles-2026-11-05.md)。
