@@ -29,11 +29,11 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_SKILLS = {
     'warhammer-mod-development', 'warhammer-ui', 'warhammer-koei-character-port',
-    'warhammer-tripo-character-import',
+    'warhammer-tripo-character-import', 'warhammer-mod-translation',
+    'warhammer-mod-art', 'warhammer-mod-copywriting', 'warhammer-campaign-map',
 }
 RETIRED_SKILLS = {
-    'warhammer-mod-character-creation', 'warhammer-mod-translation',
-    'warhammer-mod-art', 'warhammer-character-textures',
+    'warhammer-mod-character-creation', 'warhammer-character-textures',
     'warhammer-mod-rmv2-skeleton-repair', 'warhammer-wwd-lite-patch',
 }
 sys.dont_write_bytecode = True
@@ -260,9 +260,10 @@ def relocated_smoke():
                          '--mod', str(table), '--key-columns', 'key', '--template-key', 'a', '--mod-key', 'a', '--json']))
         loc = fixtures / 'sample.loc.tsv'
         loc.write_text('key\ttext\ttooltip\n#Loc;1;text/db/sample\nkey_a\tA' + chr(92) + 'nB\ttrue\n', encoding='utf-8')
+        translation_scripts = root / 'skills/warhammer-mod-translation/scripts'
         commands.extend([
-            ('loc-normalize', [sys.executable, str(development / 'fix_loc_newlines.py'), str(loc)]),
-            ('loc-check', [sys.executable, str(development / 'fix_loc_newlines.py'), str(loc), '--check']),
+            ('loc-normalize', [sys.executable, str(translation_scripts / 'fix_loc_newlines.py'), str(loc)]),
+            ('loc-check', [sys.executable, str(translation_scripts / 'fix_loc_newlines.py'), str(loc), '--check']),
         ])
         binary = fixtures / 'raw.bin'
         binary.write_bytes(b'prefix\x00portable_anchor\x00suffix')

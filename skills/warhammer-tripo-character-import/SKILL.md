@@ -54,6 +54,6 @@ Agent 不启动或重启游戏。AE 默认通过程序库在后台转换，通�
 - [RMV2 骨架修复](../warhammer-mod-development/references/rmv2-skeleton/index.md)：现有 RMV2 骨序、蒙皮与坐标修复。
 - [角色贴图](../warhammer-mod-development/references/character-textures/index.md)：原版材质语义和复杂贴图处理。
 - [角色创建](../warhammer-mod-development/references/character-creation/index.md)：用户要求新增传奇角色时的身份、生成链、Variant Selector 与画像接线。
-- [美术](../warhammer-mod-development/references/art/index.md) / [本地化](../warhammer-mod-development/references/translation/index.md) / [UI](../warhammer-ui/SKILL.md)：画像、文本和 UI 的独立后续工作。
+- [美术](../warhammer-mod-art/SKILL.md) / [本地化](../warhammer-mod-translation/SKILL.md) / [文案](../warhammer-mod-copywriting/SKILL.md) / [UI](../warhammer-ui/SKILL.md)：画像、文本和 UI 的独立后续工作。
 
 以当前用户要求和目标项目规则为准。技能文档不是上传、发布、修改其他 MOD 或启动游戏的授权。

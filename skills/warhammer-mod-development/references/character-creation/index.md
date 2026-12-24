@@ -13,7 +13,7 @@
 1. 按 [DB 清单](db-checklist.md) 接单位主体、角色身份与技能树；可选部分按设计裁剪。坐骑变体逐条核对单位、动作、质量与发放链，不用 Lua 掩盖缺失的原生解锁记录。
 2. 能力按 [目标模板](ability-targets.md) 配 `target_*`、`affect_self`、目标数量、phase、AI 和 UI 附加词条。设计含超载时读 [超载效果与文本](overcast.md)。
 3. 战役 `cam_*`、战斗 `battle_animations_table` 与骑手骨架/挂点分别验证，见 [动作与坐骑](../animation-and-mounts.md)。
-4. 外观、Variant Selector、portrait_settings 和各类 loc key 见 [外观与本地化清单](appearance-and-localisation.md)；绘制读 [美术技能](../art/index.md)，译名与换行读 [本地化技能](../translation/index.md)。
+4. 外观、Variant Selector、portrait_settings 和各类 loc key 见 [外观与本地化清单](appearance-and-localisation.md)；绘制读 [美术技能](../../../warhammer-mod-art/SKILL.md)，译名与换行读 [本地化技能](../../../warhammer-mod-translation/SKILL.md)。
 5. 只有 DB 表达不了的机制才加脚本。每次会话恢复与新局发放分开，初始化规则见 [Lua 参考](../lua_api.md)。
 6. 已有角色无法入队、装备效果栏空白、坐骑不解锁或载具乘员复制角色时，从 [故障排查](troubleshooting.md) 的对应链开始，不重做整个人物。
 

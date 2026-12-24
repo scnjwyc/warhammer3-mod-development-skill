@@ -8,7 +8,7 @@
 ## 美术与模型资源清单
 
 - 模型链：`variants_tables.variant_filename` → variantmeshdefinition → `.wsmodel` → `.rigid_model_v2` + materials + 贴图。模型制作不在本技能范围。
-- 每角色 PNG（绘制与验收规范见 [美术资源](../art/index.md)）：
+- 每角色 PNG（绘制与验收规范见 [美术资源](../../../warhammer-mod-art/SKILL.md)）：
   - `ui/units/icons/<key>.png` + `ui/portraits/units/no_culture/<key>.png`（60×130 兵牌，两处同步）
   - `ui/units/infopics/<key>.png`
   - `ui/portraits/portholes/no_culture/<key>.png`（尺寸量目标 MOD 同槽位参考图）+ portrait_settings 为**每个 art set** 登记映射
@@ -25,7 +25,7 @@
 - 每能力：`unit_abilities_onscreen_name/tooltip_text_<ability_key>` + `special_ability_phases_onscreen_name_<phase>`
 - 装备：`ancillaries_onscreen_name/colour_text/explanation_text_<ancillary>`
 - 坐骑：`units_custom_battle_mounts_mount_name_<base><mounted>`（两 key 无分隔拼接）+ `land_units_onscreen_name_<mount_unit>`
-- **描述字段只写背景文本，禁止罗列机械数值**（见 [背景描述与机械效果](../translation/description-fields.md)）。
+- **描述字段只写背景文本，禁止罗列机械数值**（见 [背景描述与机械效果](../../../warhammer-mod-translation/references/description-fields.md)）。
 
 ## 多外观跨会话与头像
 

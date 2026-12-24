@@ -1,13 +1,18 @@
+---
+name: warhammer-mod-art
+description: "制作全面战争：战锤3 MOD 的技能图标、普通单位兵牌及信息图、角色兵牌与立绘。涵盖 ability_icons、unit_card、infopic、portrait、porthole 的原版参照、构图、画风与色块、抠图和原尺寸验收。"
+---
+
 # 战锤3 美术资源
 
 先读取当前图片和实际 DB 引用，明确用户要改的槽位。保留角色身份、原始比例和已认可的构图；用户未要求重绘时优先确定性裁切、缩放和 Alpha 处理。
 
 | 素材 | 按需资料 |
 |---|---|
-| 主动/被动 ability、技能树图标、圆外抠图 | [图标规格](icons.md)：主动 59×59、被动 38×38；默认保留完整圆盘 |
-| 普通单位 60×130 兵牌与 120×260 信息图 | [普通单位兵牌](unit-cards.md)：按实装与同类原版定镜头、色块与亮度 |
-| 角色 60×130 兵牌、porthole、infopic、portrait_settings | [资源槽位](portraits.md)、[画风与成品验收](../character-portraits.md)：量实际槽位，核对原画风、缩图和面部识别 |
-| 500×500 MOD 封面及 Pack 同名 PNG | [封面交付](covers.md) |
+| 主动/被动 ability、技能树图标、圆外抠图 | [图标规格](references/icons.md)：主动 59×59、被动 38×38；默认保留完整圆盘 |
+| 普通单位 60×130 兵牌与 120×260 信息图 | [普通单位兵牌](references/unit-cards.md)：按实装与同类原版定镜头、色块与亮度 |
+| 角色 60×130 兵牌、porthole、infopic、portrait_settings | [资源槽位](references/portraits.md)、[画风与成品验收](../warhammer-mod-development/references/character-portraits.md)：量实际槽位，核对原画风、缩图和面部识别 |
+| 500×500 MOD 封面及 Pack 同名 PNG | [封面交付](references/covers.md) |
 
 ## 原版画风图标与界面按钮（图生图优先）
 
@@ -20,4 +25,4 @@
 2. 真正需要生成/编辑图像时，使用当前用户与宿主已配置且符合其指令的工具；先确认该工具可用。没有生成需求时不调用。本包的规格、裁切与验收流程不要求个人脚本、API key 或额外图像技能。
 3. 生成提示主动降噪：干净、平滑、低噪点，禁止噪点/颗粒/杂色/色斑/伪影/高频杂讯。原始画布以实际输出为准；需要精确尺寸时再确定性裁切。人物场景/抠图要求服从用户当前指令。
 4. 先输出预览并检查原尺寸缩略图、放大边缘、Alpha、裁切和身份一致性。图标默认只去圆盘外区域，不能误删玻璃内圈/圆环。兵牌按参考眼线和真实头部宽度验收。
-5. 写回本地源资源，核对实际路径和 SHA；即使 `.gitignore` 隐藏 PNG 也确认文件确实变化。按 [Pack 工作流](../pack-workflow.md) 导入本次改动并保存。仅改图片时不追加 Pack 回读、重开或诊断；本次同时改 DB 的目标 Pack 才扫描 Error。游戏效果由用户验收。
+5. 写回本地源资源，核对实际路径和 SHA；即使 `.gitignore` 隐藏 PNG 也确认文件确实变化。按 [Pack 工作流](../warhammer-mod-development/references/pack-workflow.md) 导入本次改动并保存。仅改图片时不追加 Pack 回读、重开或诊断；本次同时改 DB 的目标 Pack 才扫描 Error。游戏效果由用户验收。

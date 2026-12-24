@@ -90,4 +90,4 @@
 
 8. 验证最终 PNG 的尺寸、像素格式和路径；如果仓库 `.gitignore` 忽略 `*.png`，最终回复中说明文件已写入但 `git status` 可能不显示。
 
-9. 只改工作区源文件；按 [源 Pack 工作流](../pack-workflow.md) 同步本次资源。
+9. 只改工作区源文件；按 [源 Pack 工作流](../../warhammer-mod-development/references/pack-workflow.md) 同步本次资源。

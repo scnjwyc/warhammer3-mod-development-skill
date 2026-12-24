@@ -1,6 +1,6 @@
 ---
 name: warhammer-mod-development
-description: "开发和排查战锤3 MOD：DB/TSV、Lua、版本维护、离线回归、MCP 证据、内存与反汇编、法术、动作、外部模型与特效、Unity 资源与载具、角色创建、语音/Wwise、本地化、文案、贴图和 RMV2。TWUI 使用同包 warhammer-ui，光荣游戏整角色移植使用同包 warhammer-koei-character-port，Tripo／AI 人物模型导入使用同包 warhammer-tripo-character-import。其他游戏专用移植技能不在本包内。"
+description: "开发和排查战锤3 MOD：DB/TSV、Lua、版本维护、离线回归、MCP 证据、内存与反汇编、法术、动作、外部模型与特效、Unity 资源与载具、角色创建、语音/Wwise、贴图和 RMV2。TWUI、光荣游戏整角色移植、Tripo／AI 人物模型导入、本地化、美术、文案和战役大地图分别使用同包对应独立技能。"
 ---
 
 # 战锤3 MOD 开发
@@ -60,10 +60,11 @@ local found = find_text(text, needle, 1, true) ~= nil
 | 视频切音、角色语音、车辆／炮击音效、Wwise事件登记、无声／覆盖或大地图杂音 | [音频与角色语音](references/audio-voiceover.md) |
 | 新建领主/英雄、无法入队、事务官行动 | [角色创建](references/character-creation/index.md) |
 | XML 布局、Lua UIComponent、CCO、界面交互 | [UI](../warhammer-ui/SKILL.md) |
-| LOC、术语、名称与效果描述 | [本地化](references/translation/index.md)、[效果文本规范](references/translation/effect-text.md) |
-| 图标、普通兵牌、MOD 封面 | [美术](references/art/index.md)、[普通单位兵牌](references/art/unit-cards.md) |
+| LOC、术语、名称与效果描述 | [本地化](../warhammer-mod-translation/SKILL.md)、[效果文本规范](../warhammer-mod-translation/references/effect-text.md) |
+| 图标、普通兵牌、MOD 封面 | [美术](../warhammer-mod-art/SKILL.md)、[普通单位兵牌](../warhammer-mod-art/references/unit-cards.md) |
 | 人物兵牌、横幅立绘、画风、换装头像 | [人物画像](references/character-portraits.md) |
-| 事件、技能和装备背景文案 | [文案](references/copywriting/index.md) |
+| 事件、技能和装备背景文案 | [文案](../warhammer-mod-copywriting/SKILL.md) |
+| 战役大地图、城址与行省、城郊构图、道路水系、寻路与开局编译 | [战役大地图](../warhammer-campaign-map/SKILL.md) |
 | DDS 发灰、发白、BC6H 误用或贴图回滚 | [角色贴图](references/character-textures/index.md)；`scripts/textures/` |
 | 手指扭曲、模型拉伸、RMV2 与真实动作不匹配，或保留原身体用原版动作驱动专属骨架 | [RMV2 骨架修复](references/rmv2-skeleton/index.md) |
 | 战役组一对一、展示载荷不发奖、池资源或装备静默失败 | [DB 约束](references/db-constraints.md) |
@@ -77,7 +78,7 @@ local found = find_text(text, needle, 1, true) ~= nil
 4. Lua 改动按实际生命周期初始化；运行 Lua 5.1 兼容语法检查，并按离线回归指南验证本次涉及的状态和边界。DB 核对列数、内部路径、引用和预期行数，模板复制用随包 `scripts/diff_row.py` 精确比较；LOC 核对转义与键；运行作用域化 `git diff --check`。
 5. 把本次改动导入映射的源 Pack，保存前核对会话与条目集合。只有本次修改 DB 的目标 Pack 才运行 Error 诊断；仅改脚本、UI、LOC、图片或 DLL 时不额外调用 RPFM 回读、重开或扫描。报告静态检查、保存结果和留给用户的具体游戏复测步骤。
 
-角色创建、本地化、美术、文案、贴图批处理和 RMV2 修复已并入本技能的 `references/`，按表中对应入口读取，无需安装旧专项技能。修改玩家可见文本时，同时维护目标项目要求的中英文版本，保持键、占位符、标签和换行一致。
+角色创建、贴图批处理和 RMV2 修复已并入本技能的 `references/`，按表中对应入口读取；本地化、美术、文案、战役大地图、UI、光荣角色移植和 Tripo 角色导入均作为同包独立技能提供。修改玩家可见文本时，同时维护目标项目要求的中英文版本，保持键、占位符、标签和换行一致。
 
 资料快照用于导航，当前游戏 schema、原版数据与用户明确设计决定最终取值。不要把案例数值、旧日志结论或编辑器预览当成当前游戏实测。
 

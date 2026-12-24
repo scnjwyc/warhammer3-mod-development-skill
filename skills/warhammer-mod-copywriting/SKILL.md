@@ -1,3 +1,8 @@
+---
+name: warhammer-mod-copywriting
+description: "撰写或润色《全面战争：战锤3》MOD的原创与改编文案，包括两难事件(dilemma)、突发事件(incident)、任务(mission)、战报(event_feed)、战役决议、角色小传、技能背景与专属神兵/坐骑描述（含中英双语同步），以及整包旧稿的批量润色与落盘。当用户要求写战锤事件文本、剧情设计稿、背景文案、选项词条或按战锤原版文风润色时使用。注：纯外语MOD汉化与已有译文术语校对请使用 warhammer-mod-translation 技能。"
+---
+
 # 战锤3 MOD 文案创作与原版文风规范
 
 本技能用于创作、改编和润色符合《全面战争：战锤3》原版文学语感与 UI 排版规范的中文及英文文案。
@@ -6,10 +11,10 @@
 
 | 任务场景 | 必读参考文件 |
 |---|---|
-| 撰写两难事件（Dilemma）、突发事件（Incident）、任务、战报，或核对字数、标点、换行与 `{{Cco...}}` / BBCode 标签 | [`vanilla-event-grammar.md`](vanilla-event-grammar.md) |
-| 为特定种族/派系（帝国、震旦、高精、矮人、绿皮、鼠人、食人魔、混沌四神、古墓王等）定制符合其世界观的称谓与口吻 | [`faction-voice-matrix.md`](faction-voice-matrix.md) |
-| 套用 `.loc.tsv` 四件套/三件套模板、神兵/角色三层背景模板、Markdown 剧情设计稿卡片，或排查网文腔/舞台调度反模式 | [`copywriting-templates-and-antipatterns.md`](copywriting-templates-and-antipatterns.md) |
-| 对整包旧稿做批量润色：分类、审阅单、落盘校验与 Pack 比对 | [`copywriting-templates-and-antipatterns.md`](copywriting-templates-and-antipatterns.md)（反模式 6 与第三节） |
+| 撰写两难事件（Dilemma）、突发事件（Incident）、任务、战报，或核对字数、标点、换行与 `{{Cco...}}` / BBCode 标签 | [`references/vanilla-event-grammar.md`](references/vanilla-event-grammar.md) |
+| 为特定种族/派系（帝国、震旦、高精、矮人、绿皮、鼠人、食人魔、混沌四神、古墓王等）定制符合其世界观的称谓与口吻 | [`references/faction-voice-matrix.md`](references/faction-voice-matrix.md) |
+| 套用 `.loc.tsv` 四件套/三件套模板、神兵/角色三层背景模板、Markdown 剧情设计稿卡片，或排查网文腔/舞台调度反模式 | [`references/copywriting-templates-and-antipatterns.md`](references/copywriting-templates-and-antipatterns.md) |
+| 对整包旧稿做批量润色：分类、审阅单、落盘校验与 Pack 比对 | [`references/copywriting-templates-and-antipatterns.md`](references/copywriting-templates-and-antipatterns.md)（反模式 6 与第三节） |
 
 ---
 
@@ -32,7 +37,7 @@
 - **突发事件（Incident，中文 50~120 字，单段为主）**：按「起因/发现 → 现场处置 → 定局结论（常以 `！` 或 `…` 收尾）」三步推进，自然衔接到下方结算奖励。
 
 ### 3. 叙述者即派系化身（In-Universe Voice）
-- 动笔前先确认受众派系，并按 [`faction-voice-matrix.md`](faction-voice-matrix.md) 锁定称谓与语域：
+- 动笔前先确认受众派系，并按 [`references/faction-voice-matrix.md`](references/faction-voice-matrix.md) 锁定称谓与语域：
   - **帝国/高精/震旦**：枢密院奏折、宫廷机锋、天廷礼法，句式端方克制，重名分、大局与法度。
   - **矮人/基斯里夫/巴托尼亚**：先祖誓言与大怨恨之书（`这必须用鲜血来偿还！`）、祖国母亲的凛冬狂热、湖中仙女的骑士热忱。
   - **绿皮/食人魔**：称玩家为 `头儿 / 老大（Boss）`，英文用吞音俚语（`'ave`、`an'`、`somethin'`），中文用鲜活俗语（`鼓捣`、`红了吧唧`、`咱们该咋办呢？`、`那还寻思个北啊？`）。
@@ -59,7 +64,7 @@
 1. **定载体与派系**：确认目标是两难事件、突发事件、任务、角色/技能/装备背景，还是 Markdown 剧情设计稿；确定目标派系口吻与沙盒状态分支。
 2. **查核专有术语**：提取文内涉及的所有原版人名、地名、神明、单位与神器，对照 `多语言/术语库.md` 与原版中英文库锁定官方定译。
 3. **起草中文与英文文案**：
-   - 按 [`vanilla-event-grammar.md`](vanilla-event-grammar.md) 控制字数、段落数与句末标点。
+   - 按 [`references/vanilla-event-grammar.md`](references/vanilla-event-grammar.md) 控制字数、段落数与句末标点。
    - 若写入玩家可见文本，按目标项目的要求在同一任务中同步编写对应英文文本，保持相同本地化键、占位符与换行结构。
 4. **自检交稿**：
    - [ ] 叙事正文中未混入具体数值百分比、回合数或金币数字（除非是特定机制要求提示行）
@@ -67,8 +72,8 @@
    - [ ] 无网文式微表情与舞台调度描写，派系称谓与口吻符合世界观
    - [ ] 原版专有名词 100% 匹配官方定译，中英文不含未翻译的裸英文普通词
    - [ ] 若落盘 `.loc.tsv`：每条记录物理单行，换行使用字面量 `\n` / `\n\n`，BBCode 与 `{{Cco...}}` 标签完整闭合
-- [ ] 存量润色已逐条标注 rewrite / polish / keep / optional_empty，keep 与 optional_empty 未被误写
-- [ ] 批量落盘后行数不变、仅第二列有差异、同键多行全部命中，Pack 重开后与本地逐条一致
+   - [ ] 存量润色已逐条标注 rewrite / polish / keep / optional_empty，keep 与 optional_empty 未被误写
+   - [ ] 批量落盘后行数不变、仅第二列有差异、同键多行全部命中，Pack 重开后与本地逐条一致
 
 ---
 
@@ -89,7 +94,7 @@
 
 ### 2. 出审阅单，让用户定稿
 
-生成自包含单文件 HTML：样式与脚本内联，头像用 `data:` URI，按角色分组，顶部统计四类数量，支持按标签筛选、逐条改选或保留原句，底部一键复制结论。手机竖屏要能逐条读完。参考实现：调用方自己的审阅单生成器，批次数据在 调用方自己的批次目录。
+生成自包含单文件 HTML：样式与脚本内联，头像用 `data:` URI，按角色分组，顶部统计四类数量，支持按标签筛选、逐条改选或保留原句，底部一键复制结论。手机竖屏要能逐条读完。参考实现：调用方自己的审阅单生成器，批次数据在调用方自己的批次目录。
 
 用户没有点名调整的条目按默认建议落盘；`keep` 与 `optional_empty` 不写入。
 

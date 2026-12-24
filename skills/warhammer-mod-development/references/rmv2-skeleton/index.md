@@ -21,8 +21,8 @@
 | 外观缩放、碰撞/质量、共享 entity、LOD/贴图路径 | [外观与战斗判定](../model-and-collision.md) |
 | 旧减面后手脸变尖、丢轮廓或出现跨部位长三角 | [导入模型减面与 LOD 验收](../model-lod-optimization.md) |
 | 新人物的完整单位/技能/坐骑/外观数据链 | [角色创建](../character-creation/index.md) |
-| 立绘、兵牌、porthole、图标 | [人物画像](../character-portraits.md) 与 [美术](../art/index.md) |
-| Loc/TSV 翻译与术语 | [本地化](../translation/index.md) |
+| 立绘、兵牌、porthole、图标 | [人物画像](../character-portraits.md) 与 [美术](../../../warhammer-mod-art/SKILL.md) |
+| Loc/TSV 翻译与术语 | [本地化](../../../warhammer-mod-translation/SKILL.md) |
 
 不要把“动画键不存在”“挂点位置错误”“骑手坐不上坐骑”直接当作 RMV2 顶点修复任务。先完成对应 DB/挂点链的验证，只有模型层证据成立才进入本技能。
 

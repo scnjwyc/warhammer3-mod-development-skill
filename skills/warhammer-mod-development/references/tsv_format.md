@@ -8,7 +8,7 @@ effect_bundle_key	effect_key	effect_scope	value	advancement_stage
 wyccc_example	wh_main_effect_force_all_campaign_upkeep	faction_to_force_own_unseen	-30.0000	start_turn_completed
 ```
 
-上例只说明结构；版本、scope、阶段及 effect 必须再对照当前同类原版记录。Loc TSV 使用其自身导出格式，见 [本地化流程](translation/index.md)。
+上例只说明结构；版本、scope、阶段及 effect 必须再对照当前同类原版记录。Loc TSV 使用其自身导出格式，见 [本地化流程](../../warhammer-mod-translation/SKILL.md)。
 
 ## 写入与检查
 

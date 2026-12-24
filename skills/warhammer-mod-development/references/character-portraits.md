@@ -1,6 +1,6 @@
 # 角色兵牌与立绘：画风、裁切与验收
 
-用于角色及其各套外观。以下以无双英灵录的尺寸和构图为实例；其它 MOD 先测量其同槽位资源。图像工具使用当前用户和宿主已配置的能力，无需作者的生成脚本、密钥或其它 Skill。基础路径及头像链见 [角色 UI 资源](art/portraits.md)。
+用于角色及其各套外观。以下以无双英灵录的尺寸和构图为实例；其它 MOD 先测量其同槽位资源。图像工具使用当前用户和宿主已配置的能力，无需作者的生成脚本、密钥或其它 Skill。基础路径及头像链见 [角色 UI 资源](../../warhammer-mod-art/references/portraits.md)。
 
 外部战舰、飞艇和器械的单位卡要参照战锤3同类单位的镜头、比例和背景，不把飞行截图的天空直接当作默认背景，也不把横幅立绘非等比压成兵牌。自定义战斗仍显示原单位兵牌时，沿 `main_units → unit_variants → ui/units/icons、infopics、minspec_portholes → general_portrait/PortraitSettings` 逐层查实际引用和覆盖优先级；文件存在、名称相似或 Pack 中有 PNG 都不足以证明 UI 已接线。大和号案例的完整复盘见[大和号移植坑位清单](yamato-port-lessons.md)。
 

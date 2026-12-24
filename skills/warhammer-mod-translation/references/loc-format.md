@@ -37,7 +37,7 @@ RPFM 的 loc TSV 把游戏换行转义成 **两个反斜杠 + `n`**。打开文�
 `text` 列必须保持单行。Write / Edit / Python 里反斜杠会被再转义一层，手数层数必错——**不要靠手写对，写完立刻跑校正脚本**。
 
 ```text
-python "<warhammer-mod-development目录>/scripts/fix_loc_newlines.py" "<本次改过的 loc TSV 或其所在目录>"
+python "<warhammer-mod-translation目录>/scripts/fix_loc_newlines.py" "<本次改过的 loc TSV 或其所在目录>"
 ```
 
 脚本会：把真实换行折回同一条记录，并把落盘的单个 `\n` 升级成 `\\n`；已经是 `\\n` 的不动。`--check` 只检查不写盘，有残留则退出码 1。

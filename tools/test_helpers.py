@@ -18,7 +18,7 @@ def load(name, path):
     return module
 
 
-LOC = load('portable_loc', ROOT / 'skills/warhammer-mod-development/scripts/fix_loc_newlines.py')
+LOC = load('portable_loc', ROOT / 'skills/warhammer-mod-translation/scripts/fix_loc_newlines.py')
 BUNDLE = load('portable_bundle', ROOT / 'tools/validate_bundle.py')
 
 
