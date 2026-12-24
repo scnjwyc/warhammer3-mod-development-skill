@@ -47,7 +47,7 @@ local found = find_text(text, needle, 1, true) ~= nil
 | 外观缩放、战斗实体、共享引用与 LOD | [模型与战斗判定](references/model-and-collision.md) |
 | Unity / 断箭资源定位、跨文件引用、prefab 层级与网格/材质导出 | [Unity 资源提取](references/external-unity-asset-extraction.md) |
 | 将外部模型、骨架、贴图和动作导入 Blender / Asset Editor | [外部模型与动画导入](references/external-model-animation-import.md) |
-| 无可靠骨架的 Tripo／AI 人物模型从零绑骨刷权重、头身拼接、GLB 转 RMV2 与后台 AE 预览 | [Tripo／AI 角色导入与绑骨](references/tripo-character-import/index.md) |
+| 无可靠骨架的 Tripo／AI 人物模型从零绑骨刷权重、头身拼接、盔甲刚性与手袖形变检查、GLB 转 RMV2 与后台 AE 预览 | [Tripo／AI 角色导入与绑骨](references/tripo-character-import/index.md) |
 | 导入模型分区减面、透明发片保护与多级 LOD 预算验收 | [导入模型减面与 LOD 验收](references/model-lod-optimization.md) |
 | 外部载具、多炮塔自主索敌、器械读条崩溃、履带车轮、选弹或实际车速异常 | [载具制作与排错](references/articulated-vehicles.md)；`scripts/audit_vehicle.py` |
 | 战舰世界/WoWS 大和号、外部战舰、飞行战舰、多炮塔与原作音效的整合复盘 | [大和号移植坑位清单](references/yamato-port-lessons.md) |

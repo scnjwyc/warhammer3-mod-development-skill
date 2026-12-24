@@ -86,6 +86,8 @@ dotnet build "$Skill/scripts/ae_adapter/PortAdapter.csproj" -c Release "-p:AeDir
 
 ## 必须核对的输出
 
+带甲模型须从回读的各档 RMV2 执行[盔甲形变检查](10-armor-deformation.md)。转换器的首、中、末帧只用于初筛。另在动作峰值复查硬片、接缝、袖身厚度与握持，记录对应帧号。
+
 `validation/conversion.json`：骨架名/数量、输入输出哈希、网格与三角形数、各 part 顶点数、权重和索引、材料路径、动作首/中/末帧采样及非有限检查。`validation/readback/geometry.json` 为回读几何。失败返回非零，写出报告供定位，不能因文件已存在便宣称通过。
 
 回读检查骨名与目标一致、`j < boneCount`、最多四权重、权重和接近 1、坐标有限；检查 wsmodel 的 lod_index/part_index 与实际网格数量匹配。若有明显缩放、左右颠倒或武器错位，回到坐标/skin 语义，而不是先改 wsmodel 隐藏部件。

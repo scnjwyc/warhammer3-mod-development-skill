@@ -50,6 +50,6 @@ python -X utf8 -B -m unittest discover -s <本包目录>/skills/warhammer-mod-de
 
 角色报告的可选浏览器回归另按 [测试依赖](skills/warhammer-koei-character-port/scripts/requirements-review.txt) 配置 FFmpeg/Playwright，再给测试脚本加 `--browser`；核心生成和标准库回归不需要它们。
 
-更新文件后用 `python -X utf8 tools/validate_bundle.py --write-manifest` 更新 [manifest.json](manifest.json)，再运行完整校验。本次更新及验证见 [2026-12-20 同步记录](docs/sync-2026-12-20.md)，前次记录见 [2026-11-15 同步记录](docs/sync-2026-11-15.md)。
+更新文件后用 `python -X utf8 tools/validate_bundle.py --write-manifest` 更新 [manifest.json](manifest.json)，再运行完整校验。本次更新及验证见 [2026-12-24 同步记录](docs/sync-2026-12-24.md)，前次记录见 [2026-12-20 同步记录](docs/sync-2026-12-20.md)。
 
 同日新增的 Unity/载具专题与只读车速工具见 [载具合并记录](docs/sync-vehicles-2026-11-05.md)。
