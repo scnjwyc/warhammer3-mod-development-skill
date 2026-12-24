@@ -1,6 +1,6 @@
 # 战锤3 MOD 开发技能包
 
-包含开发、UI 和光荣游戏角色移植三个配套技能。角色创建、本地化和美术合并为开发技能中的按需参考，不再分别安装。所需文档、术语、代码、UI 原始资料和索引均在 `skills/` 内，整体搬到其他目录后不依赖作者的工作区、个人技能目录、记忆库或私人脚本。
+包含开发、UI、光荣游戏角色移植和 Tripo／AI 角色导入四个配套技能。角色创建、本地化和美术合并为开发技能中的按需参考，不再分别安装。所需文档、术语、代码、UI 原始资料和索引均在 `skills/` 内，整体搬到其他目录后不依赖作者的工作区、个人技能目录、记忆库或私人脚本。
 
 ## 技能导航
 
@@ -9,16 +9,17 @@
 | [warhammer-mod-development](skills/warhammer-mod-development/SKILL.md) | DB/TSV、Lua、版本与证据、内存与反汇编、法术/动作、角色创建、语音、本地化、美术和 Pack 工作流 |
 | [warhammer-ui](skills/warhammer-ui/SKILL.md) | TWUI XML、布局、CCO、运行时与离线查询 |
 | [warhammer-koei-character-port](skills/warhammer-koei-character-port/SKILL.md) | WO4、DW9／DW9E 模型/动作/特效移植流程、原版与民间皮肤、全部动作 HTML 审核与报告生成器 |
+| [warhammer-tripo-character-import](skills/warhammer-tripo-character-import/SKILL.md) | Tripo／AI 人物模型建模图、头身拼接、分区减面与 LOD、原版骨架绑定、盔甲刚性与手袖形变检查、贴图材质、GLB 转 RMV2 及后台 AE 动作预览 |
 
-开发技能内的专项入口：[角色创建](skills/warhammer-mod-development/references/character-creation/index.md)、[本地化](skills/warhammer-mod-development/references/translation/index.md)、[效果文本](skills/warhammer-mod-development/references/translation/effect-text.md)、[文案](skills/warhammer-mod-development/references/copywriting/index.md)、[普通单位兵牌](skills/warhammer-mod-development/references/art/unit-cards.md)、[人物画像](skills/warhammer-mod-development/references/character-portraits.md)、[角色贴图](skills/warhammer-mod-development/references/character-textures/index.md)、[RMV2 骨架修复](skills/warhammer-mod-development/references/rmv2-skeleton/index.md)、[模型与动作导入](skills/warhammer-mod-development/references/external-model-animation-import.md)、[Tripo／AI 绑骨导入](skills/warhammer-mod-development/references/tripo-character-import/index.md)、[模型减面与 LOD](skills/warhammer-mod-development/references/model-lod-optimization.md)、[起手资格与真实命中](skills/warhammer-mod-development/references/melee-contact-eligibility.md)、[原作特效](skills/warhammer-mod-development/references/external-vfx-import.md)、[特效制作与验收](skills/warhammer-mod-development/references/vfx-production/index.md)、[特效美术判断](skills/warhammer-mod-development/references/vfx-art-direction.md)、[语音与 Wwise](skills/warhammer-mod-development/references/audio-voiceover.md)、[DLL 维护](skills/warhammer-mod-development/references/dll-maintenance.md)。
+开发技能内的专项入口：[角色创建](skills/warhammer-mod-development/references/character-creation/index.md)、[本地化](skills/warhammer-mod-development/references/translation/index.md)、[效果文本](skills/warhammer-mod-development/references/translation/effect-text.md)、[文案](skills/warhammer-mod-development/references/copywriting/index.md)、[普通单位兵牌](skills/warhammer-mod-development/references/art/unit-cards.md)、[人物画像](skills/warhammer-mod-development/references/character-portraits.md)、[角色贴图](skills/warhammer-mod-development/references/character-textures/index.md)、[RMV2 骨架修复](skills/warhammer-mod-development/references/rmv2-skeleton/index.md)、[模型与动作导入](skills/warhammer-mod-development/references/external-model-animation-import.md)、[模型减面与 LOD](skills/warhammer-mod-development/references/model-lod-optimization.md)、[起手资格与真实命中](skills/warhammer-mod-development/references/melee-contact-eligibility.md)、[原作特效](skills/warhammer-mod-development/references/external-vfx-import.md)、[特效制作与验收](skills/warhammer-mod-development/references/vfx-production/index.md)、[特效美术判断](skills/warhammer-mod-development/references/vfx-art-direction.md)、[语音与 Wwise](skills/warhammer-mod-development/references/audio-voiceover.md)、[DLL 维护](skills/warhammer-mod-development/references/dll-maintenance.md)。
 
 外部载具另有 [Unity 资源提取](skills/warhammer-mod-development/references/external-unity-asset-extraction.md) 与 [炮塔、多武器、履带和实际车速排查](skills/warhammer-mod-development/references/articulated-vehicles.md)，随包提供标准库只读车速审计工具，不依赖原 BMPT 工程。
 
 ## 安装
 
-把 `skills/` 中 **三个完整文件夹** 一起复制到客户端实际配置的技能目录，保持它们互为同级。不能仅复制 SKILL.md；references、scripts、vendor 和索引都需要随目录保留。升级旧版时先备份旧目录，再替换这三个目录，并移走旧版独立的角色创建、本地化和美术技能，避免客户端继续加载旧入口。分发按 [manifest.json](manifest.json) 的文件清单取文件，忽略 `.git/`、`__pycache__/` 和 `*.pyc`。
+把 `skills/` 中 **四个完整文件夹** 一起复制到客户端实际配置的技能目录，保持它们互为同级。不能仅复制 SKILL.md；references、scripts、vendor 和索引都需要随目录保留。升级旧版时先备份旧目录，再替换这四个目录，并移走旧版独立的角色创建、本地化和美术技能，避免客户端继续加载旧入口。分发按 [manifest.json](manifest.json) 的文件清单取文件，忽略 `.git/`、`__pycache__/` 和 `*.pyc`。
 
-例如客户端已使用 `~/.agents/skills/`，就把这三个文件夹放进去；使用其他技能目录的客户端采用其本地配置。重新载入技能或开启新会话后使用。`docs/` 保存历史入口和同步记录，`tools/` 用于维护分享包；安装后的技能不依赖这两个目录。
+例如客户端已使用 `~/.agents/skills/`，就把这四个文件夹放进去；使用其他技能目录的客户端采用其本地配置。重新载入技能或开启新会话后使用。`docs/` 保存历史入口和同步记录，`tools/` 用于维护分享包；安装后的技能不依赖这两个目录。
 
 ## 随包依赖与外部环境
 
@@ -46,7 +47,7 @@ python -m pip install -r <本包目录>/skills/warhammer-mod-development/scripts
 python -X utf8 -B -m unittest discover -s <本包目录>/skills/warhammer-mod-development/scripts/tests -v
 ```
 
-校验确认三个技能入口、无旧专项依赖或文件系统链接，检查本地 Markdown/HTML 链接、行内路径与命令示例、私人记忆引用、Python 语法、SQLite 完整性、907 份索引原文 SHA 和全包文件清单。`--relocate` 只搬移 `skills/`，清除继承的 Python/Studio 搜索路径，从不相关的工作目录测试 UI、DB、LOC、MCP、内存、版本审计、光荣角色内嵌报告与DW9E格式回归，不启动游戏。可选开发回归覆盖合成镜像、受控 Python 采集、MCP 文件证据和 CA 字符串契约。
+校验确认四个技能入口、无旧专项依赖或文件系统链接，检查本地 Markdown/HTML 链接、行内路径与命令示例、私人记忆引用、Python 语法、SQLite 完整性、907 份索引原文 SHA 和全包文件清单。`--relocate` 只搬移 `skills/`，清除继承的 Python/Studio 搜索路径，从不相关的工作目录测试 UI、DB、LOC、MCP、内存、版本审计、光荣角色内嵌报告与DW9E格式回归，不启动游戏。可选开发回归覆盖合成镜像、受控 Python 采集、MCP 文件证据和 CA 字符串契约。
 
 角色报告的可选浏览器回归另按 [测试依赖](skills/warhammer-koei-character-port/scripts/requirements-review.txt) 配置 FFmpeg/Playwright，再给测试脚本加 `--browser`；核心生成和标准库回归不需要它们。
 

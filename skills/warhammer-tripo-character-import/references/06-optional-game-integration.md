@@ -18,7 +18,7 @@
 
 保留原武器挂点的语义；按实际 VMD slot/attach_point 和 metadata 验证。不要把“加隐形 head 槽”或 `auto_generate=false` 当所有角色的通用修复。检查角色实际生成方式：普通事务官、unique agent、领主与脚本抽取有不同构造要求，必须与现有创建机制一致。新单位写入 `units_custom_battle_permissions_tables` 时，同一 `unit` 在同军阵只留 1 个代表派系行，禁止枚举战役子派系以免自定义战斗出现重复兵牌。
 
-多外观需要 Variant Selector 注册、model override 持久化，以及每个 art set 对应的 portrait settings/图片；即使单外观，目标项目要求注册也应遵守。撤销旧坐骑/身份时保留存档引用兼容数据。此分支可继续读取本技能包内的 [角色创建](../character-creation/index.md)。
+多外观需要 Variant Selector 注册、model override 持久化，以及每个 art set 对应的 portrait settings/图片；即使单外观，目标项目要求注册也应遵守。撤销旧坐骑/身份时保留存档引用兼容数据。此分支可继续读取同包内的 [角色创建](../../warhammer-mod-development/references/character-creation/index.md)。
 
 ## 本地源文件与映射 Pack
 

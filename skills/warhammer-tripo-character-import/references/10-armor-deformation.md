@@ -18,7 +18,7 @@
 
 按动作逐帧比较修改前后。每个 LOD 使用自己的 bind 和同档分区。检查全部部件、两侧与背面。用真实骨序、缺失通道的绑定姿势、父级世界矩阵和逆绑定矩阵计算最终位置。先排除错误比例、错误骨序、遮罩与坐标系。拓扑改变后重新定位同一物理部位，禁止沿用旧顶点号。
 
-可用随附的 [armor_metrics.py](scripts/armor_metrics.py) 对已解算的网格做流式检查。将本参考目录的 `scripts` 目录加入 Python 模块搜索路径。下例假定模型单位为米，换单位时显式换算。
+可用随附的 [armor_metrics.py](../scripts/armor_metrics.py) 对已解算的网格做流式检查。将本技能的 `scripts` 目录加入 Python 模块搜索路径。下例假定模型单位为米，换单位时显式换算。
 
 ```python
 from armor_metrics import measure

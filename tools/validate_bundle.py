@@ -29,6 +29,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_SKILLS = {
     'warhammer-mod-development', 'warhammer-ui', 'warhammer-koei-character-port',
+    'warhammer-tripo-character-import',
 }
 RETIRED_SKILLS = {
     'warhammer-mod-character-creation', 'warhammer-mod-translation',
